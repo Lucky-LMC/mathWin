@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mathwin.dao.IBackDao">
+
+    <resultMap type="map" id="type1">
+        <result column="label" property="name"/>
+        <result column="num" property="value"/>
+    </resultMap>
+    <select id="countProblemByLabel" resultMap="type1">
+        SELECT label,count(*) as num from problem  GROUP BY  label
+    </select>
+
+    <resultMap type="map" id="type2">
+        <result column="chapter" property="name"/>
+        <result column="num" property="value"/>
+        <result column="num2" property="value1"/>
+
+    </resultMap>
+    <select id="countProblemByChapter" resultMap="type2">
+        select a.chapter,a.num,IFNULL(b.num1,0) as num2 FROM(select chapter,count(*) AS num FROM problem  where label='极限' group by chapter) a
+                                                                  left join
+                                                              (select chapter,count(*) AS num1 FROM problem  where label='一元微分' group by  chapter) b ON a.chapter = b.chapter
+    </select>
+
+    <select id="backUserList" resultType="com.mathwin.pojo.MathWinner">
+        select * from mathwinner
+    </select>
+    <select id="backUserListByPage" resultType="com.mathwin.pojo.MathWinner">
+        select * from mathwinner limit #{page}, #{pageSize}
+    </select>
+    <select id="countBackUserList" resultType="int">
+        SELECT count(*) from mathwinner
+    </select>
+
+    <select id="queryHallOfFame" resultType="String">
+        select username from userpass, mathwinner WHERE userpass.account = mathwinner.account ORDER BY LENGTH(problemsone) + LENGTH(problemstwo) + LENGTH(problemsthree)    </select>
+
+</mapper>

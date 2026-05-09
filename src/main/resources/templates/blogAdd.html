@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+    <link rel="stylesheet" th:href="@{/lib/editor/css/editormd.css}" >
+    <link rel="stylesheet" th:href="@{/css/blog.css}">
+    <title>博客新增</title>
+</head>
+<body>
+<!--导航-->
+<nav  class="ui inverted  attached segment top_mini top_shadow">
+    <!--LOGO<-->
+    <div class="ui container">
+        <div class="ui inverted secondary stackable menu" >
+            <h2 class="ui teal header item" style="font-family: 华文隶书">MatnWin</h2>
+            <!--头部菜单栏-->
+            <a href="#" th:href="@{/}" class="item"><i class="small home icon"></i>首页</a>
+            <a href="#" th:href="@{/video}" class=" item"><i class="small idea icon"></i>学习</a>
+            <a href="#" th:href="@{/bk}" class="active item"><i class="small menu icon"></i>交流</a>
+            <a href="#" th:href="@{/problem}" class="item"><i class="small tags icon"></i>题库</a>
+            <a href="#" th:href="@{/gyw}" class="item"><i class="small info icon"></i>关于我</a>
+            <!--头部-右部的搜索框-->
+            <div class="right item">
+
+            </div>
+            <!--账号切换-->
+            <div class="menu">
+                <div class="ui dropdown item">
+                    <div class="text">
+                        <img th:if="${session['account'] != null}" class="ui  avatar rounded image" th:src="${session.mathWinner.getHeadimg()}">
+                        <span th:if="${session['account'] != null}" th:text="${session.mathWinner.username}"></span>
+                    </div>
+                    <i th:if="${session['account'] == null}" class="dropdown icon">登陆/注册</i>
+                    <i class="dropdown icon"></i>
+                    <div class="menu">
+
+
+                        <a th:if="${session['account'] == null}" onclick="login()" class="item">登录/注册</a>
+                        <a th:if="${session['account'] != null}" onclick="lgout()" class="item">退出登录</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu">
+                <div class="ui dropdown item">
+                    <i class="upload icon"></i>
+                    <div class="text">
+                        投稿
+                    </div>
+                    <i class="dropdown icon"></i>
+                    <div class="menu">
+                        <a th:href="@{/goBlogAdd}" class="item">博客投稿</a>
+                        <a onclick="openPiblish()" class="item">视频投稿</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!--中间-->
+<div class="blog_container mid_mini">
+    <div class="ui container">
+        <form  method="post" class="ui form"  th:object="${blog}" th:action="@{/blogadd{id}(id=*{id})}">
+
+            <div class=" required field">
+                <!--博客类型-->
+                <div class="ui left labeled action input">
+                    <div class=" ui compact selection blue basic dropdown label">
+                        <input type="hidden" value="原创">
+                        <i class="dropdown icon"></i>
+                        <div class="text">原创</div>
+                        <div class="menu">
+                            <div class="item" data-value="原创">原创</div>
+                        </div>
+                    </div>
+                    <input type="text" name="title" placeholder="标题" th:value="*{title}">
+                </div>
+            </div>
+            <!--发布内容-->
+            <div class="filed">
+                <div id="md-content" style="z-index: 1 !important;">
+                  <textarea name="md-content-markdown-doc" placeholder="写点什么......" style="display: none" th:text="*{content}">
+                  </textarea>
+                </div>
+            </div>
+            <!--博客描述-->
+            <div class="required field">
+              <textarea name="description" placeholder="博客描述..." maxlength="200" th:text="*{description}"></textarea>
+            </div>
+            <!--博客标签-->
+            <div class="field">
+                <div class="ui left labeled action input">
+                    <label class="ui compact blue basic label">标签</label>
+                    <div class="ui selection search dropdown">
+                        <input type="hidden" name="typeId">
+                        <i class="dropdown icon"></i>
+                        <div class="default text">标签</div>
+                        <div class="menu">
+                            <div class="item" th:name="typeId" data-value="1">一元函数微分学</div>
+                            <div class="item" th:name="typeId"  data-value="2">一元函数积分学</div>
+                            <div class="item" th:name="typeId" data-value="3">多元函数微分学</div>
+                            <div class="item" th:name="typeId" data-value="4">多元函数积分学</div>
+                            <div class="item" th:name="typeId" data-value="5">无穷级数</div>
+                            <div class="item" th:name="typeId" data-value="6">行列式</div>
+                            <div class="item" th:name="typeId" data-value="7">矩阵</div>
+                            <div class="item" th:name="typeId" data-value="8">向量</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--功能按钮-->
+            <label class="ui error message"></label>
+            <div class="ui right aligned container">
+                <button type="button" class="ui button" onclick="window.history.go(-1)">返回</button>
+                <button class="ui  green  button">发布博客</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!--底部-->
+<footer class="ui inverted vertical segment foot_mini">
+    <div class="ui center aligned container">
+        <div class="ui inverted divided stackable grid">
+
+            <div class="four wide column">
+                <div class="ui inverted link list">
+                    <div class="item">
+                        <img   th:src="@{/img/π.jpg}" class="ui rounded image" style="width: 150px">
+                    </div>
+                </div>
+            </div>
+
+            <div class="three wide column">
+                <h4 class="ui inverted header font_opacity">推荐博客</h4>
+                <div class="ui inverted link list">
+                    <br>
+                    <a  class="item">1.矩阵</a>
+                    <a  class="item">2.向量</a>
+                    <a  class="item">3.一元函数微分学</a>
+                    <a  class="item">4.多元函数微分学</a>
+                    <a  class="item">5.一元函数积分学</a>
+                    <a  class="item">6.多元函数积分学</a>
+                </div>
+            </div>
+            <div class="three wide column">
+                <h4 class="ui inverted header font_opacity">推荐视频</h4>
+                <div class="ui inverted link list">
+                    <br>
+                    <a  class="item">每日一题一</a>
+                    <a  class="item">每日一题二</a>
+                    <a  class="item">每日一题三</a>
+                    <a  class="item">每日一题四</a>
+                    <a  class="item">每日一题五</a>
+                    <a  class="item">每日一题六</a>
+                </div>
+            </div>
+
+            <div class="six wide column">
+                <h4 class="ui inverted header font_opacity">MathWin学习网站相关通知</h4>
+                <p class="font_text_spaced font_thin font_opacity">如若在本网站学习过程中发现任何Bug或者问题</p>
+                <p class="font_text_spaced font_thin font_opacity">请及时联系我们 邮箱如下</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i>1420366759@qq.com</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i> 461735200@qq.com</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i>2937745319@qq.com</p>
+            </div>
+        </div>
+        <div class="ui inverted section divider"></div>
+        <h4 class="font_text_spaced font_thin font_opacity"><i class="registered outline icon"></i>Mathwin带你突破考研数学</h4>
+        <p class="font_text_spaced font_thin font_opacity">2024.01.05<i class="long arrow alternate right icon"></i>2024.12.23</p>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.4.1/semantic.min.js"></script>
+<script th:src="@{/lib/editor/editormd.amd.min.js}"></script>
+
+
+<script>
+    /*编辑区初始化*/
+    var contentEditor;
+    $(function () {
+        contentEditor = editormd("md-content", {
+            width: "100%",
+            height: 640,
+            syncScrolling: "single",
+            path: "./lib/editor/lib/"
+        });
+    });
+
+    /*登录切换下拉框*/
+    $('.ui.dropdown').dropdown({
+            on: 'hover'
+        }
+    );
+
+    /*发布信息不能为空*/
+    $('.ui.form').form({
+        fields: {
+            title: {
+                identifier: 'title', rules: [{
+                    type: 'empty',
+                    prompt: '标题:请输入博客标题'
+                }]
+            }
+        },
+        description:{
+            identifier: 'description',
+            rules:[{
+                type:'empty',
+                prompt:'标题:请输入博客描述:'
+            }]
+        }
+    });
+
+    function login(){
+        window.location.href = 'http://localhost:8080/tologin';
+    }
+
+    function lgout(){
+        window.location.href = 'http://localhost:8080/lgout';
+    }
+
+
+    function openPiblish() {
+        // window.open
+        window.location.href = 'http://localhost:8080/publish';
+    }
+
+
+</script>
+</body>
+</html>

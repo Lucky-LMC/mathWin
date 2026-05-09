@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>选择题-MathWin</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .question {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 30px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .options input[type="radio"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            visibility: hidden;
+        }
+        .checkmark {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 20px;
+            width: 20px;
+            background-color: #eee;
+            border-radius: 50%;
+        }
+        .options input[type="radio"]:checked + .checkmark {
+            background-color: #007bff;
+        }
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+        .options input[type="radio"]:checked + .checkmark:after {
+            display: block;
+        }
+        .options input[type="radio"]:checked + .checkmark:after {
+            left: 7px;
+            top: 7px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: white;
+        }
+        .submit-btn {
+            margin-top: 10px;
+            padding: 5px 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* 设置页面高度为100%，确保模块垂直居中 */
+        html, body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            /*justify-content: center;*/
+            /*align-items: center;*/
+            background-color: lightgray;
+
+            background-image: url('https://static.nowcoder.com/images/res/banner/platForm/5.png');
+            /*background-size: 100%, 300px;*/
+            background-size: cover; /* 图片填充整个背景 */
+            background-position: center; /* 图片居中 */
+
+        }
+
+        /* 创建一个容器div，设置其宽度为70% */
+        .container {
+            width: 80%;
+            height: 1410px;
+            background-color: white;
+            /* 设置内边距和边框圆角以增加美观性 */
+            margin-top: 100px;
+            margin-left: 150px;
+            margin-right: 150px;
+            padding: 20px;
+            border-radius: 10px;
+            /* 使用flex布局使内容水平和垂直居中 */
+            display: flex;
+            /*justify-content: center;*/
+            /*align-items: center;*/
+            /*justify-content: space-between;*/
+        }
+
+        .left-bottom{
+            /*flex: 1;*/
+            border: 1px solid #ccc;
+            /*margin: 5px;*/
+            /*padding: 10px;*/
+            background-color: white;
+            width: 97%;
+            height: 90px;
+
+            display: flex; /* 添加这一行 */
+            justify-content: space-between; /* 使两个子元素分别位于最左和最右 */
+            transition: box-shadow 0.3s; /* 添加过渡效果 */
+        }
+
+        .left-bottom:hover {
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* 添加阴影效果 */
+        }
+
+        .layui-table tr:nth-child(odd) {
+            background-color: #f2f2f2; /* 设置为灰色 */
+        }
+
+        /* 设置表格偶数行的背景色 */
+        .layui-table tr:nth-child(even) {
+            background-color: #ffffff; /* 设置为白色 */
+        }
+
+        .name {
+            margin-top: 2px;
+            font: 600 30px '';
+            font-family: "华文隶书", sans-serif;
+        }
+
+        p {
+            margin-top: 0;
+            font-size: 15px;
+        }
+
+
+    </style>
+
+    <!-- 请勿在项目正式环境中引用该 layui.css 地址 -->
+    <link th:href="@{/layui/lib/layui/css/layui.css}" rel="stylesheet">
+    <script type="text/javascript" th:src="@{/js/jquery-1.7.2.js}"></script>
+</head>
+<body>
+
+<div id="historyPro" class="container" style="display: flex; flex-direction: column">
+
+    <div style="margin-bottom: 30px">
+        <h1 class="name" style="font-size: 40px; font-weight: 50">MathWin选择题</h1>
+    </div>
+
+    <div class="question" id="choiceQuestion">
+<!--        <p style="font-size: 20px; font-weight: 40">1. What is the capital of France?</p>-->
+    </div>
+    <form class="layui-form" id="choiceQuestionShow">
+<!--        <label><input type="radio" name="q1" value="a" title="A.xxxxxx"><span class="checkmark"></span></label>-->
+<!--        <br/>-->
+<!--        <label><input type="radio" name="q1" value="b" title="B.xxx"><span class="checkmark"></span></label>-->
+<!--        <br/>-->
+<!--        <label><input type="radio" name="q1" value="c" title="C.xxx"><span class="checkmark"></span></label>-->
+<!--        <br/>-->
+<!--        <label><input type="radio" name="q1" value="d" title="D.xxx"><span class="checkmark"></span></label>-->
+<!--        <br/>-->
+<!--        <hr/>-->
+<!--        <button type="button" class="layui-btn">确定</button>-->
+    </form>
+
+    <div id="answer">
+
+    </div>
+
+</div>
+
+<!-- 请勿在项目正式环境中引用该 layui.js 地址 -->
+<script th:src="@{/layui/lib/layui/layui.all.js}"></script>
+<script th:src="@{/layui/js/xadmin.js}"></script>
+
+<script type="text/javascript">
+
+    $(function () {
+
+        $.ajax({
+            url:"http://localhost:8080/choiceQuestionContent",
+            data: {
+                id:[[${session.id}]]
+            },
+            type:"GET",
+            success:function (data){
+                console.log(data);
+                for (var i = 1; i < data.length; i++) {
+                    var title = ['A.', 'B.', 'C.', 'D.'][i - 1];
+                    $("#choiceQuestionShow").append("<label><input type='radio' name='q1' value="+title[0]+" title=" + title + data[i] + "><span className='checkmark'></span></label>" + "<br/>")
+                }
+                $("#choiceQuestion").append("<p style='font-size: 20px; font-weight: 40'>"+data[0]+"</p>")
+                $("#choiceQuestionShow").append('<hr/>'+'<button onclick="checkAnswer()" type="button" class="layui-btn">确定</button>')
+
+                // Layui会对select、checkbox、radio等原始元素隐藏，从而进行美化修饰处理
+                // 需要手动重新渲染后才会显示 ！！！
+                layui.form.render();
+            },
+            dataType:"json"
+        });
+
+    });
+
+</script>
+
+<script>
+
+    function checkAnswerFirst() {
+        $.ajax({
+            url:"http://localhost:8080/getCheck",
+            data: {
+                id:[[${session.id}]]
+            },
+            type:"GET",
+            success:function (data){
+                console.log(data);
+                let myData = $("input[name='q1']:checked").val()
+                console.log(myData);
+
+                if (data === myData) {
+                    $("#answer").append("<hr/>"+"<h3 style='color: yellowgreen; font-size: large'>答案正确！解析如下：</h3>")
+                } else {
+                    $("#answer").append("<hr/>"+"<h3 style='color: red; font-size: large'>答案错误！正确答案为："+data+"<br/>"+"解析如下："+"</h3>")
+
+                }
+
+                checkAnswerSecond();
+
+                // Layui会对select、checkbox、radio等原始元素隐藏，从而进行美化修饰处理
+                // 需要手动重新渲染后才会显示 ！！！
+                layui.form.render();
+            },
+            dataType:"json"
+        });
+    }
+
+    function checkAnswerSecond() {
+        $.ajax({
+            url:"http://localhost:8080/getAnswer",
+            data: {
+                id:[[${session.id}]]
+            },
+            type:"GET",
+            success:function (data){
+                console.log(data);
+
+                $("#answer").append("<br/>"+data);
+
+                // Layui会对select、checkbox、radio等原始元素隐藏，从而进行美化修饰处理
+                // 需要手动重新渲染后才会显示 ！！！
+                layui.form.render();
+            },
+            dataType:"json"
+        });
+    }
+
+    function checkAnswer() {
+        checkAnswerFirst();
+    }
+
+</script>
+
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script type="text/javascript"
+        src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+</body>
+</html>

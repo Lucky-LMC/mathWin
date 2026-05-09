@@ -1,0 +1,89 @@
+body{
+    background-image: url('https://static.nowcoder.com/images/res/banner/platForm/5.png');
+}
+
+/*设置导航头部的间距*/
+.top_mini{
+    padding-top: 0.2em !important;
+    padding-bottom: 0.2em !important;
+}
+/*设置导航头部的间距*/
+.top_flow{
+    z-index: 1 !important;
+    position: fixed !important;
+     top:0 !important;
+}
+
+/*菜单下面的阴影部分*/
+.top_shadow{
+    -webkit-box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important ;
+}
+/*中间板子的间距*/
+.mid_mini {
+    padding-top: 2em !important;
+    padding-bottom: 2em !important;
+}
+    /*中间内容区头部*/
+.mid_block{
+        display: inline-block !important;
+    }
+/*内容间距*/
+/*.mid_lage{*/
+/*        padding-top: 2em !important;*/
+/*        padding-bottom: 3em !important;*/
+/*    }*/
+/*博客区与左边间距*/
+.mid_container{
+    /**max-width: 75em !important;*/
+    margin: auto !important;
+}
+
+/*博客详情页面与左边间距*/
+.blog_container{
+    max-width: 60em !important;
+    margin: auto !important;
+}
+/*博客详情文字内容与左右间距*/
+.blog_lr{
+    padding-left:  3em !important;
+    padding-right: 3em !important;
+}
+/*博客详情页面评论与返回顶部绝对布局*/
+.blog_button_position{
+  padding: 1em !important;
+}
+/*博客详情页面评论与返回顶部间距*/
+.blog_button_position_size{
+    z-index: 1 !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    right: 0 !important;
+}
+
+/*首页博客文字内容与左右间距*/
+.main_lr{
+    padding-left:  0.1em !important;
+    padding-right: 0.1em !important;
+}
+/*设置底部的间距*/
+.foot_mini{
+    padding-top: 5em !important;
+    padding-bottom: 5em !important;
+}
+
+/*字体样式设置*/
+/*博客具体内容字体细,字间距,行间距*/
+.font_size{
+    font-weight: 300 !important;
+    letter-spacing: 1px !important;
+    line-height: 1.5 !important;
+}
+.font_name{
+    font-size: large;
+
+}
+/*透明度*/
+.font_opacity{opacity: 0.8 !important}
+
+

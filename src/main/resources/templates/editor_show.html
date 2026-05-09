@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学编辑器-MathWin</title>
+    <style>
+        /* 基础样式 */
+/*        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }*/
+        .container-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .tool-bar button {
+            border-radius: 4px;
+            background-color: white;
+            border: none;
+            padding: 7px 0;
+            cursor: pointer;
+        }
+        .tool-bar button:hover {
+            background-color: rgb(128, 128, 128);
+        }
+        .grid-container {
+            display: flex;
+        }
+
+    </style>
+
+    <link rel="stylesheet" type="text/css" href="../static/css/editor.css" th:href="@{/css/editor.css}">
+    <link rel="stylesheet" href="../static/icons/iconfont.css" th:href="@{/icons/iconfont.css}">
+    <link th:href="@{/layui/lib/layui/css/layui.css}" rel="stylesheet">
+    <script type="text/javascript" th:src="@{/js/jquery-1.7.2.js}"></script>
+
+    <!-- mathjax渲染latex为数学公式 -->
+<!--    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>-->
+<!--
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+-->
+
+</head>
+<body>
+<!-- 主容器 -->
+<div class="grid-container">
+    <!-- <div class="my-left"> -->
+
+    <nav class="shell close">
+        <header>
+            <div class="image-text">
+                <span class="image">
+                    <img th:src="@{/img/shu.png}" alt="">
+                </span>
+                <div class="text logo-text">
+                    <span class="name">MathWin</span>
+                </div>
+            </div>
+            <i class="iconfont icon-xiangyoujiantou toggle"></i>
+        </header>
+        <div class="menu-bar">
+            <!-- 小圆球 -->
+<!--            <i class="iconfont icon-xiangyoujiantou toggle"></i>-->
+            <div class="menu">
+                <hr/>
+
+                <li class="mode">
+                    <div class="sun-moon">
+                        <i class="iconfont icon-fchanshujisuan icon"></i>
+                    </div>
+                    <span class="mode-text text">题目</span>
+                </li>
+
+                <ul class="menu-links">
+                    <li class="nav-link">
+                        <a th:href="@{/editorShow(id=${session.id})}">
+                            <i class="iconfont icon-hanshu icon"></i>
+                            <span class="text nac-text">题目详情</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-link">
+                        <a th:href="@{/editorShowSelf(id=${session.id})}">
+                            <i class="iconfont icon-hanshu1 icon"></i>
+                            <span class="text nac-text">我的解</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-link">
+                        <a th:href="@{/editorShowOfficial(id=${session.id})}">
+                            <i class="iconfont icon-Shanshushengchengxian icon"></i>
+                            <span class="text nac-text">官方解</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-link">
+                        <a href="#">
+                            <i class="iconfont icon-taolun icon"></i>
+                            <span class="text nac-text">讨论</span>
+                        </a>
+                    </li>
+
+                    <hr/>
+
+                    <!-- 真·数学编辑器 -->
+                    <li class="nav-link">
+                        <a th:href="@{/mathEditor(id=${session.id})}">
+                            <i class="iconfont icon--mathematics icon"></i>
+                            <span class="text nac-text">编辑器</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-link">
+                        <a th:href="@{/editor(id=${session.id})}">
+                            <i class="iconfont icon-edit icon"></i>
+                            <span class="text nac-text">草稿纸</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-link">
+                        <a href="#">
+                            <i class="iconfont icon-tianjia icon"></i>
+                            <span class="text nac-text">添加</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="bottom-content">
+                <li class="">
+                    <a th:href="@{/problem}">
+                        <i class="iconfont icon-tuichu icon"></i>
+                        <span class="text nac-text">退出</span>
+                    </a>
+                </li>
+                <li class="mode">
+                        <span class="image">
+                            <img th:if="${session['account'] != null}" th:src="${session.mathWinner.getHeadimg()}" alt="">
+                        </span>
+                    <span class="mode-text text" th:if="${session['account'] != null}" th:text="${session.mathWinner.getUsername()}"></span>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+    <div id="editorShow">
+        <div id="mainShow" style="font-size: 23px; margin-top: 70px; margin-left: 350px">
+<!--            $$\lim_{x \to 0}\frac{sinx}{x}=1$$-->
+<!--            \( \sqrt{a^2 + b^2} \)-->
+        </div>
+    </div>
+
+</div>
+
+<!-- JS -->
+<script>
+
+    // left
+    const body = document.querySelector('body'),
+        shell = body.querySelector('nav'),
+        toggle = body.querySelector(".toggle"),
+        searchBtn = body.querySelector(".search-box"),
+        modeSwitch = body.querySelector(".toggle-switch"),
+        modeText = body.querySelector(".mode-text");
+    shell.classList.remove("close"); // 初始时为开启状态 故移除“关闭”
+    // 点击toggle元素时触发事件
+    toggle.addEventListener("click", () => {
+        // 切换shell元素的close类
+        shell.classList.toggle("close");
+    })
+    // 点击searchBtn元素时触发事件
+    searchBtn.addEventListener("click", () => {
+        // 移除shell元素的close类
+        shell.classList.remove("close");
+    })
+
+    // 点击modeSwitch元素时触发事件
+    modeSwitch.addEventListener("click", () => {
+        // 切换body元素的dark类
+        body.classList.toggle("dark");
+        // 如果body元素包含dark类
+        if (body.classList.contains("dark")) {
+            modeText.innerText = "白日模式";
+        } else {
+            modeText.innerText = "夜间模式";
+        }
+    });
+
+</script>
+
+<script type="text/javascript">
+
+    $(function () {
+
+        $.ajax({
+            url:"http://localhost:8080/proDetail",
+            // data: no extra data
+            type:"get",
+            success:function(data) {
+                console.log(data);
+                $("#mainShow").append("$$" + data + "$$");
+            },
+            dataType:"json"
+        });
+
+    });
+
+</script>
+
+<!-- 请勿在项目正式环境中引用该 layui.js 地址 -->
+<script th:src="@{/layui/lib/layui/layui.all.js}"></script>
+
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script type="text/javascript"
+        src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+</body>
+</html>

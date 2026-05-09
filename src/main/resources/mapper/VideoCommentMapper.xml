@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mathwin.dao.VideoCommentDao">
+    <select id="queryVideoCommentByVideoId" resultType="videoComment">
+        select * from comment where video_id = #{videoId}
+    </select>
+
+    <insert id="insertVideoComment">
+        insert into comment(video_id,content,time,username,headimg,account,username1,content1,headimg1,time1,account1)
+        values (#{videoComment.videoId},#{videoComment.content},
+                #{videoComment.time},#{videoComment.username},
+                #{videoComment.headimg},#{videoComment.account},
+                #{videoComment.username1},#{videoComment.content1},
+                #{videoComment.headimg1},#{videoComment.time1},#{videoComment.account1})
+    </insert>
+
+    <update id="updateVideoComment">
+        update comment set username1=#{username1},content1=#{content1},headimg1=#{headimg1}
+        where id=#{id}
+    </update>
+
+    <update id="updateMathWinner">
+        update comment set username=#{videoComment.username},headimg=#{videoComment.headimg}
+        where account=#{videoComment.account}
+    </update>
+
+    <update id="updateMathWinner1">
+        update comment set username1=#{videoComment.username1},headimg1=#{videoComment.headimg1}
+        where account1=#{videoComment.account1}
+    </update>
+</mapper>

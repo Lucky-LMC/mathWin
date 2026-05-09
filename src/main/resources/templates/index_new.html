@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+    <link rel="stylesheet" href="/css/blog.css">
+    <title>首页-MAthWin</title>
+</head>
+<style type="text/css">
+    .index_top{
+        width: 100%;
+        height: 350px;
+    }
+    .index_top_middle{
+        float: left;
+        width: 49%;
+        margin: 5px;
+        border: 1px solid #ddd;
+        height: 350px;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+    .index_middle{
+        width: 99%;
+        height: 150px;
+        border: 1px solid #ddd;
+        margin: 10px 5px 5px 5px;
+        border-radius: 5px;
+
+    }
+    .index_middle .index_middle_title{
+        padding: 25px 40px ;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #fff;
+        margin: 10px 20px;
+    }
+    .index_middle .index_middle_right{
+        float: right;
+        line-height: 50px;
+        margin-right: 5px;
+        color: #00c4ff;
+        font-size: 16px;
+    }
+    .index_top_middle .title{
+        margin: 5px;
+        display: flow-root;
+        line-height: 40px;
+
+    }
+    .index_top_middle .time{
+        display: inline-block;
+        float: right;
+        margin-right: 10px;
+        color: #767676;
+    }
+    .index_top_middle .item{
+        line-height: 50px;
+        margin: 5px;
+    }
+    .color1{
+        background-image: linear-gradient(#6435c9, #6435c994, #a333c830);
+    }
+    .color2{
+        background-image: linear-gradient(#fbbd08, #f4d67d, #ebdbacdb);
+    }
+    .color3{
+        background-image: linear-gradient(#0aafd0, #4edad1, #ace3ebdb);
+    }
+    .color4{
+        background-image: linear-gradient(#ec2cdc94, #f394ec, #f2d7f0db);
+    }
+    .color5{
+        background-image: linear-gradient(#c5e145, #dde7af, #dfe9ba);
+    }
+    .color6{
+        background-image: linear-gradient(#e0746f, #f8cecd, #f3d9d8);
+    }
+    .index_bottom{
+        width:100%;
+        height:400px;
+    }
+    .index_bottom .index_bottom_content{
+        width: 21%;
+        height: 90%;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        float: left;
+        /* padding: 10px 20px; */
+        margin: 5px 23px;
+    }
+    .index_bottom_content div{
+        line-height: 45px;
+        text-align: center;
+    }
+    .index_bottom_content img{
+        width: 160px;
+        height: 150px;
+    }
+    .index_bottom_content div button{
+        padding: 12px 40px;
+        background: #25bb9b;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+    }
+</style>
+<body>
+<!--导航-->
+<nav  class="ui inverted  attached segment top_mini top_shadow">
+    <!--LOGO<-->
+    <div class="ui container">
+        <div class="ui inverted secondary stackable menu" >
+            <h2 class="ui teal header item" style="font-family: 华文隶书">MatnWin</h2>
+            <!--头部菜单栏-->
+            <a href="#" th:href="@{/}" class="active item"><i class="small home icon"></i>首页</a>
+            <a href="#" th:href="@{/video}" class=" item"><i class="small idea icon"></i>学习</a>
+            <a href="#" th:href="@{/bk}" class="item"><i class="small menu icon"></i>交流</a>
+            <a href="#" th:href="@{/problem}" class="item"><i class="small tags icon"></i>题库</a>
+            <a href="#" th:href="@{/gyw}" class="item"><i class="small info icon"></i>关于我</a>
+            <!--头部-右部的搜索框-->
+            <div class="right item">
+                <form th:action="@{/query}"  method="post">
+                    <div class="ui  icon inverted  action input">
+                        <input name="query" id="input" type="text"  placeholder="搜索......">
+                        <button type="submit" class="ui  icon button"><i class="search icon"></i></button>
+                    </div>
+                </form>
+            </div>
+            <!--账号切换-->
+            <div class="menu">
+                <div class="ui dropdown item">
+                    <div class="text">
+                        <img th:if="${session['account'] != null}" class="ui  avatar rounded image" th:src="${session.mathWinner.getHeadimg()}">
+                        <span th:if="${session['account'] != null}" th:text="${session.mathWinner.username}"></span>
+                    </div>
+                    <i th:if="${session['account'] == null}" class="dropdown icon">登陆/注册</i>
+                    <i class="dropdown icon"></i>
+                    <div class="menu">
+
+
+                        <a th:if="${session['account'] == null}" onclick="login()" class="item">登录/注册</a>
+                        <a th:if="${session['account'] != null}" onclick="lgout()" class="item">退出登录</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu">
+                <div class="ui dropdown item">
+                    <i class="upload icon"></i>
+                    <div class="text">
+                        投稿
+                    </div>
+                    <i class="dropdown icon"></i>
+                    <div class="menu">
+                        <a th:href="@{/goBlogAdd}" class="item">博客投稿</a>
+                        <a onclick="openPiblish()" class="item">视频投稿</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!--中间内容-->
+<div class="mid_container mid_mini">
+
+    <div class="ui container" style="width:1200px;background-color: #fff">
+        <div class="index_top">
+            <div  class="index_top_middle">
+
+                    <div class="title"><div style="float: left"><h3 style="line-height: 40px">最近发布</h3></div>
+                        <div style="float: right;"><a th:href="@{/bk}">全部</a></div></div>
+                    <div class="item" th:each="newblogs : ${FiveBlogs}">
+                        <span><img class="ui avatar image"  th:src="@{${newblogs.headimg}}"></img></span>
+                        <a th:href="@{/blog/{id}(id=${newblogs.id})}"><span th:text="${newblogs.title}">这是用户的第一篇文章</span></a>
+                        <span class="ui basic teal label" th:text="${newblogs.typeName}">连续极限</span>
+                        <span style="color: rgb(3,2,3,0.98)" class="time" th:text="${#dates.format(newblogs.createTime,'yyyy-MM-dd')}">2023-02-02</span>
+                    </div>
+
+            </div>
+            <div class="index_top_middle" id="rank">
+                <div class="title"><div style="float: left"><h3 style="line-height: 40px">MathWin排行榜</h3></div><div onclick="redirectToHallOfFame()" style="float: right;color: #00c4ff; cursor: pointer">全部</div></div>
+                <!--                <div class="item">-->
+                <!--                    <span><img class="ui avatar image" th:src="@{/img/img.png}"></img></span>-->
+                <!--                    <span>这是用户的第一篇文章<span class="ui basic teal label">连续极限</span></span>-->
+                <!--                    <span class="time">2023-02-02</span>-->
+                <!--                </div>-->
+                <!--                <div class="item">-->
+                <!--                    <span><img class="ui avatar image" th:src="@{/img/img.png}"></img></span>-->
+                <!--                    <span>这是用户的第一篇文章<span class="ui basic teal label">连续极限</span></span>-->
+                <!--                    <span class="time">2023-02-02</span>-->
+                <!--                </div>-->
+            </div>
+        </div>
+
+        <!--中间部分-->
+        <div class="index_middle">
+            <div style="display: flow-root;"><div style="height: 60px;margin: 5px; float: left">
+                <h3>推荐学习知识</h3>
+
+            </div>
+                <div onclick="batch()" class="index_middle_right">换一批</div>
+                </div>
+            <div id="batch">
+                <span onclick="batch0()" class="index_middle_title color1">函数极限</span>
+                <span onclick="batch1()" class="index_middle_title color2">一元函数</span>
+                <span onclick="batch2()" class="index_middle_title color3">多元函数</span>
+                <span onclick="batch3()" class="index_middle_title color4">大数定律</span>
+                <span onclick="batch4()" class="index_middle_title color5">多元函数</span>
+                <span onclick="batch5()" class="index_middle_title color6">无穷级数</span>
+            </div>
+
+        </div>
+
+        <!--下面部分-->
+        <div class="index_bottom">
+
+            <div class="index_bottom_content">
+                <div><img th:src="@{/img/index/index1.png}"></img></div>
+                <div><h3>知识点刷题</h3></div>
+                <div><p1>根据知识点了解详细自身实力</p1></div>
+                <div><button th:onclick="toKnowledge()">挑战一下</button></div>
+
+            </div>
+            <div class="index_bottom_content">
+                <div><img th:src="@{/img/index/index2.png}"></img></div>
+                <div><h3>知识点刷题</h3></div>
+                <div><p1>根据知识点了解详细自身实力</p1></div>
+                <div><button onclick="">挑战一下</button></div>
+            </div>
+            <div class="index_bottom_content">
+                <div><img th:src="@{/img/index/index3.png}"></img></div>
+                <div><h3>知识点刷题</h3></div>
+                <div><p1>根据知识点了解详细自身实力</p1></div>
+                <div><button>挑战一下</button></div>
+            </div>
+            <div class="index_bottom_content">
+                <div><img th:src="@{/img/index/index4.png}"></img></div>
+                <div><h3>真题回顾</h3></div>
+                <div><p1>根据知识点了解详细自身实力</p1></div>
+                <div><button>挑战一下</button></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+
+
+<!--右下角快捷按钮-->
+<div class="blog_button_position blog_button_position_size">
+    <div class="ui vertical icon buttons">
+        <a  href="#" class="ui green icon button"><i class="angle double up icon button"></i></a>
+    </div>
+</div>
+<!--底部-->
+<footer class="ui inverted vertical segment foot_mini">
+    <div class="ui center aligned container">
+        <div class="ui inverted divided stackable grid">
+
+            <div class="four wide column">
+                <div class="ui inverted link list">
+                    <div class="item">
+                        <img   th:src="@{/img/π.jpg}" class="ui rounded image" style="width: 150px">
+                    </div>
+                </div>
+            </div>
+
+            <div class="three wide column">
+                <h4 class="ui inverted header font_opacity">推荐博客</h4>
+                <div class="ui inverted link list">
+                    <br>
+                    <a  class="item">1.矩阵</a>
+                    <a  class="item">2.向量</a>
+                    <a  class="item">3.一元函数微分学</a>
+                    <a  class="item">4.多元函数微分学</a>
+                    <a  class="item">5.一元函数积分学</a>
+                    <a  class="item">6.多元函数积分学</a>
+                </div>
+            </div>
+            <div class="three wide column">
+                <h4 class="ui inverted header font_opacity">推荐视频</h4>
+                <div class="ui inverted link list">
+                    <br>
+                    <a  class="item">每日一题一</a>
+                    <a  class="item">每日一题二</a>
+                    <a  class="item">每日一题三</a>
+                    <a  class="item">每日一题四</a>
+                    <a  class="item">每日一题五</a>
+                    <a  class="item">每日一题六</a>
+                </div>
+            </div>
+
+            <div class="six wide column">
+                <h4 class="ui inverted header font_opacity">MathWin学习网站相关通知</h4>
+                <p class="font_text_spaced font_thin font_opacity">如若在本网站学习过程中发现任何Bug或者问题</p>
+                <p class="font_text_spaced font_thin font_opacity">请及时联系我们 邮箱如下</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i>1420366759@qq.com</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i> 461735200@qq.com</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i>2937745319@qq.com</p>
+            </div>
+        </div>
+        <div class="ui inverted section divider"></div>
+        <h4 class="font_text_spaced font_thin font_opacity"><i class="registered outline icon"></i>Mathwin带你突破考研数学</h4>
+        <p class="font_text_spaced font_thin font_opacity">2024.01.05<i class="long arrow alternate right icon"></i>2024.12.23</p>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.4.1/semantic.min.js"></script>
+<script>
+
+    function batch() {
+        $.ajax({
+            url: "/batch",
+            type: "GET",
+            success: function(data) {
+                // 清空#batch元素的内容
+                $("#batch").empty();
+
+                // 添加新内容
+                for (var i = 0; i < data.length; i++) {
+                    $("#batch").append('<span id="batch'+i+'" onclick="batchs'+i+'()" class="index_middle_title color'+(i+1)+'">' + data[i] + '</span>');
+                }
+            }
+        });
+    }
+    function batchs0(){
+        var span = $("#batch0").text();
+        window.location.href = 'http://localhost:8080/generate/'+span;
+    }function batchs1(){
+        var span = $("#batch1").text();
+        window.location.href = 'http://localhost:8080/generate/'+span;
+    }function batchs2(){
+        var span = $("#batch2").text();
+        window.location.href = 'http://localhost:8080/generate/'+span;
+    }function batchs3(){
+        var span = $("#batch3").text();
+        window.location.href = 'http://localhost:8080/generate/'+span;
+    }function batchs4(){
+        var span = $("#batch4").text();
+        window.location.href = 'http://localhost:8080/generate/'+span;
+    }function batchs5(){
+        var span = $("#batch5").text();
+        window.location.href = 'http://localhost:8080/generate/'+span;
+    }function batch0(){
+        var span = $("span[onclick='batch0()']").text();
+        window.location.href = 'http://localhost:8080/generate/'+span;
+    }function batch1(){
+        var span = $("span[onclick='batch1()']").text();
+        window.location.href = 'http://localhost:8080/generate/'+span;
+    }function batch2(){
+        var span = $("span[onclick='batch2()']").text();
+        window.location.href = 'http://localhost:8080/generate/'+span;
+    }function batch3(){
+        var span = $("span[onclick='batch3()']").text();
+        window.location.href = 'http://localhost:8080/generate/'+span;
+    }function batch4(){
+        var span = $("span[onclick='batch4()']").text();
+        window.location.href = 'http://localhost:8080/generate/'+span;
+    }function batch5(){
+        var span = $("span[onclick='batch5()']").text();
+        window.location.href = 'http://localhost:8080/generate/'+span;
+    }
+
+    /*登录和投稿切换下拉框*/
+    $('.ui.dropdown').dropdown({
+            on:'hover'
+        }
+    );
+
+    function login(){
+        window.location.href = 'http://localhost:8080/tologin';
+    }
+
+    function lgout(){
+        window.location.href = 'http://localhost:8080/lgout';
+    }
+
+    function openPiblish() {
+        // window.open
+        window.location.href = 'http://localhost:8080/publish';
+    }
+
+    function toKnowledge(){
+        window.location.href = 'http://localhost:8080/toKnowledge';
+    }
+</script>
+
+<script type="text/javascript">
+
+    $(function () {
+
+        $.ajax({
+            url:"http://localhost:8080/queryHallOfFame",
+            // data: {
+            //     account:[[${session.account}]]
+            // },
+            type:"GET",
+            success:function (data){
+                console.log(data);
+                for (var i = 0, j= 1; i < 5; i ++, j ++) {
+                    $("#rank").append('<div class="item">'+
+                        '<span>'+'<img class="ui avatar image" src="/img/img_1.png"></img>'+'</span>'+
+                        '<span>'+data[i]+'<span class="ui basic teal label">No.'+j+'</span></span>'+
+                        '</div>');
+                }
+                // Layui会对select、checkbox、radio等原始元素隐藏，从而进行美化修饰处理
+                // 需要手动重新渲染后才会显示 ！！！
+                layui.form.render();
+            },
+            dataType:"json"
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

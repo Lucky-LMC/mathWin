@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mathwin.dao.TypeDao">
+
+    <!--首页展示类型列表-->
+    <select id="getAllTypes" resultType="com.mathwin.pojo.Type">
+        select typename
+        from type
+    </select>
+
+    <!--新增保存类型-->
+    <insert id="saveType" parameterType="com.mathwin.pojo.Type">
+        insert into
+        type
+        values (#{id},#{typeName});
+    </insert>
+
+    <!--根据id查询类型-->
+    <select id="getType" resultType="com.mathwin.pojo.Type">
+        select id,typename
+        from type
+        where id = #{id}
+    </select>
+</mapper>

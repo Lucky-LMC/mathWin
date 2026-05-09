@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+    <link rel="stylesheet" th:href="@{/css/blog.css}">
+    <title>信息库</title>
+    <style>
+        /* 设置页面高度为100%，确保模块垂直居中 */
+        /*html, body {*/
+        /*    height: 100%;*/
+        /*    width: 100%;*/
+        /*    margin: 0;*/
+        /*    padding: 0;*/
+        /*    display: flex;*/
+        /*    !*justify-content: center;*!*/
+        /*    !*align-items: center;*!*/
+        /*    background-color: lightgray;*/
+
+        /*    background-image: url('https://static.nowcoder.com/images/res/banner/platForm/5.png');*/
+        /*    !*background-size: 100%, 300px;*!*/
+        /*    background-size: cover; !* 图片填充整个背景 *!*/
+        /*    background-position: center; !* 图片居中 *!*/
+
+        /*}*/
+
+        /*!* 创建一个容器div，设置其宽度为70% *!*/
+        /*.container {*/
+        /*    width: 80%;*/
+        /*    height: 1410px;*/
+        /*    background-color: white;*/
+        /*    !* 设置内边距和边框圆角以增加美观性 *!*/
+        /*    margin-top: 100px;*/
+        /*    margin-left: 150px;*/
+        /*    margin-right: 150px;*/
+        /*    padding: 20px;*/
+        /*    border-radius: 10px;*/
+        /*    !* 使用flex布局使内容水平和垂直居中 *!*/
+        /*    display: flex;*/
+        /*    !*justify-content: center;*!*/
+        /*    align-items: center;*/
+        /*    !*justify-content: space-between;*!*/
+        /*}*/
+
+        .left-bottom{
+            /*flex: 1;*/
+            border: 1px solid #ccc;
+            /*margin: 5px;*/
+            /*padding: 10px;*/
+            background-color: white;
+            width: 97%;
+            /*justify-content: space-between; /* 使两个子元素分别位于最左和最右 */
+            transition: box-shadow 0.3s; /* 添加过渡效果 */
+        }
+
+        .left-bottom:hover {
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* 添加阴影效果 */
+        }
+
+        .left-bottom .content{
+            margin-bottom: 20px;
+            line-height: 28px;
+            font-size: 16px;
+            margin-left: 5px;
+            color: #333;
+        }
+        .left-bottom .text-truncate {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            width: 1000px;
+        }
+
+        /* 设置表格偶数行的背景色 */
+        .layui-table tr:nth-child(even) {
+            background-color: #ffffff; /* 设置为白色 */
+        }
+
+        .name {
+            margin-top: 2px;
+            font: 600 30px '';
+            font-family: "华文隶书", sans-serif;
+        }
+
+        .left {
+            flex: 8; /* 左边比例为8 */
+            padding: 10px;
+        }
+
+        .right {
+            flex: 1; /* 右边比例为1 */
+            padding: 10px;
+            text-align: right;
+        }
+
+        .button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background-color: #5FB878;
+        }
+
+        .myA {
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .myA:hover{
+            color: #5FB878;
+        }
+
+        p {
+            margin-top: 0;
+            font-size: 15px;
+        }
+
+    </style>
+
+    <!-- 请勿在项目正式环境中引用该 layui.css 地址 -->
+    <link th:href="@{/layui/lib/layui/css/layui.css}" rel="stylesheet">
+    <script type="text/javascript" th:src="@{/js/jquery-1.7.2.js}"></script>
+
+</head>
+<body>
+<!--导航-->
+<nav  class="ui inverted  attached segment top_mini top_shadow">
+    <!--LOGO<-->
+    <div class="ui container">
+        <div class="ui inverted secondary stackable menu" >
+            <h2 class="ui teal header item" style="font-family: 华文隶书">MatnWin</h2>
+            <!--头部菜单栏-->
+            <a href="#" th:href="@{/}" class="item"><i class="small home icon"></i>首页</a>
+            <a href="#" th:href="@{/video}" class=" item"><i class="small idea icon"></i>学习</a>
+            <a href="#" th:href="@{/bk}" class="item"><i class="small menu icon"></i>交流</a>
+            <a href="#" th:href="@{/problem}" class="active item"><i class="small tags icon"></i>题库</a>
+            <a href="#" th:href="@{/gyw}" class="item"><i class="small info icon"></i>关于我</a>
+            <!--头部-右部的搜索框-->
+            <div class="right item">
+            </div>
+            <!--账号切换-->
+            <div class="menu">
+                <div class="ui dropdown item">
+                    <div class="text">
+                        <img th:if="${session['account'] != null}" class="ui  avatar rounded image" th:src="${session.mathWinner.getHeadimg()}">
+                        <span th:if="${session['account'] != null}" th:text="${session.mathWinner.username}"></span>
+                    </div>
+                    <i th:if="${session['account'] == null}" class="dropdown icon">登陆/注册</i>
+                    <i class="dropdown icon"></i>
+                    <div class="menu">
+
+
+                        <a th:if="${session['account'] == null}" onclick="login()" class="item">登录/注册</a>
+                        <a th:if="${session['account'] != null}" onclick="lgout()" class="item">退出登录</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu">
+                <div class="ui dropdown item">
+                    <i class="upload icon"></i>
+                    <div class="text">
+                        投稿
+                    </div>
+                    <i class="dropdown icon"></i>
+                    <div class="menu">
+                        <a th:href="@{/goBlogAdd}" class="item">博客投稿</a>
+                        <a onclick="openPiblish()" class="item">视频投稿</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+<!--中间内容-->
+<div class="mid_container mid_mini">
+    <div class=" ui container" style="min-height: 600px;">
+        <div style="text-align: center;display: flex;">
+            <input type="text" style="" name="title" placeholder="请输入关键字" autocomplete="off" class="layui-input">  <button class="layui-btn layui-btn-normal" th:onclick="{searchInfo()}">全文检索</button>
+        </div>
+        <!--内容填充区-->
+        <div class='left-bottom' style="margin-top: 20px;">
+
+        </div>
+    </div>
+</div>
+
+<!--右下角快捷按钮-->
+<div class="blog_button_position blog_button_position_size">
+    <div class="ui vertical icon buttons">
+        <a  href="#" class="ui green icon button"><i class="angle double up icon button"></i></a>
+    </div>
+</div>
+<!--底部-->
+<footer class="ui inverted vertical segment foot_mini">
+    <div class="ui center aligned container">
+        <div class="ui inverted divided stackable grid">
+
+            <div class="four wide column">
+                <div class="ui inverted link list">
+                    <div class="item">
+                        <img   th:src="@{/img/π.jpg}" class="ui rounded image" style="width: 150px">
+                    </div>
+                </div>
+            </div>
+
+            <div class="three wide column">
+                <h4 class="ui inverted header font_opacity">推荐博客</h4>
+                <div class="ui inverted link list">
+                    <br>
+                    <a  class="item">1.矩阵</a>
+                    <a  class="item">2.向量</a>
+                    <a  class="item">3.一元函数微分学</a>
+                    <a  class="item">4.多元函数微分学</a>
+                    <a  class="item">5.一元函数积分学</a>
+                    <a  class="item">6.多元函数积分学</a>
+                </div>
+            </div>
+            <div class="three wide column">
+                <h4 class="ui inverted header font_opacity">推荐视频</h4>
+                <div class="ui inverted link list">
+                    <br>
+                    <a  class="item">每日一题一</a>
+                    <a  class="item">每日一题二</a>
+                    <a  class="item">每日一题三</a>
+                    <a  class="item">每日一题四</a>
+                    <a  class="item">每日一题五</a>
+                    <a  class="item">每日一题六</a>
+                </div>
+            </div>
+
+            <div class="six wide column">
+                <h4 class="ui inverted header font_opacity">MathWin学习网站相关通知</h4>
+                <p class="font_text_spaced font_thin font_opacity">如若在本网站学习过程中发现任何Bug或者问题</p>
+                <p class="font_text_spaced font_thin font_opacity">请及时联系我们 邮箱如下</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i>1420366759@qq.com</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i> 461735200@qq.com</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i>2937745319@qq.com</p>
+            </div>
+        </div>
+        <div class="ui inverted section divider"></div>
+        <h4 class="font_text_spaced font_thin font_opacity"><i class="registered outline icon"></i>Mathwin带你突破考研数学</h4>
+        <p class="font_text_spaced font_thin font_opacity">2024.01.05<i class="long arrow alternate right icon"></i>2024.12.23</p>
+    </div>
+</footer>
+
+<!-- 请勿在项目正式环境中引用该 layui.js 地址 -->
+<script th:src="@{/layui/lib/layui/layui.all.js}"></script>
+<script th:src="@{/layui/js/xadmin.js}"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.4.1/semantic.min.js"></script>
+<script type="text/javascript">
+
+  $(function(){
+      init();
+  })
+
+  //回车触发搜索事件
+  $("input[name='title']").bind("keydown", function (e) {
+      //兼容浏览器的事件
+      let theEvent = e || window.event;
+      //兼容各浏览器的键盘事件
+      let keyCode = theEvent.keyCode || theEvent.which || theEvent.charCode;
+      if (keyCode == 13) {
+          searchInfo();
+
+      }
+  })
+
+
+  //初始化数据
+    function init(){
+        $.get("/es/noteList",function (data){
+            getHtml(data);
+        })
+    }
+
+    function searchInfo(){
+        $.get("/es/note/getByContent",{content:$("input[name='title']").val()},function (data){
+            getHtml(data);
+        })
+    }
+
+    function getHtml(data){
+        $(".left-bottom").empty();
+        for(let i=0;i<data.length;i++){
+            $(".left-bottom").append("<div class=\"content\">\n" +
+                "                <div>\n" +
+                "                    <a target='_blank' href='/es/noteDetail/"+data[i].id+"'><h3 style=\"font-size: 18px;color: #2440b3;\">"+data[i].title+"</h3></a>\n" +
+                "                </div>\n" +
+                "                <hr/>\n" +
+                "                <div class=\"text-truncate\">"+data[i].mdContent+"</div>\n" +
+                "                <div style=\"color: #626675\">"+data[i].publishTime+"</div>\n" +
+                "            </div>")
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mathwin.dao.BlogDao">
+
+    <!--新增博客-->
+    <insert id="saveBlog" parameterType="com.mathwin.pojo.Blog">
+        insert into Blog(title,content,views,createtime, typeid,account,description)
+        values (#{title},#{content},#{views},
+               #{createTime},#{typeId},#{account},#{description});
+    </insert>
+
+    <!--展示首页所有博客信息-->
+    <select id="getAllBlogs" resultMap="IndexPage">
+        select *
+        from blog b,type t,mathwinner m
+        where b.typeid = t.id and m.account = b.account order by b.createtime desc
+    </select>
+     <resultMap id="IndexPage" type="com.mathwin.pojo.IndexPage">
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="views" column="views"/>
+        <result property="title" column="title"/>
+        <result property="createTime" column="createtime"/>
+        <result property="description" column="description"/>
+        <result property="typeName" column="typename"/>
+        <result property="username" column="username"/>
+        <result property="headimg" column="headimg"/>
+     </resultMap>
+
+    <!--点击标签来查询博客-->
+    <select id="queryBlogByType" resultType="com.mathwin.pojo.IndexPage">
+        select b.id,b.title,b.views,b.createtime,b.description,t.typename ,m.username, m.headimg
+        from blog b,type t,mathwinner m
+        where b.typeid = t.id and m.account = b.account and t.typename=#{typeName} order by b.createtime desc
+    </select>
+
+    <!--全局搜索通过标题或者类型-->
+    <select id="getBlogByTitleOrType" resultType="com.mathwin.pojo.IndexPage">
+        select b.id,b.title, b.views,b.createtime,b.description,t.typename, m.username, m.headimg
+        from blog b,type t,mathwinner m
+        where b.typeid = t.id and m.account = b.account and (b.title like concat('%', #{query}, '%')or t.typename like concat('%', #{query}, '%'))
+        order by b.createtime desc
+    </select>
+
+    <!--查看博客详情页面-->
+    <select id="getDetailedBlog" resultType="com.mathwin.pojo.DetailedBlog">
+        select b.id,b.title,b.content,b.views, b.createtime,m.username,m.headimg,
+               t.typename
+        from blog b,mathwinner m, type t
+        where b.typeid = t.id and b.account = m.account
+        and b.id=#{id}
+    </select>
+
+<!--更新博客浏览次数-->
+    <update id="getBlogViewsTotal">
+        update blog set views=views+1 where id=#{blogId}
+    </update>
+
+    <!--统计博客总数-->
+    <select id="getBlogTotalCounts"  resultType="Integer">
+        select count(*) from blog
+    </select>
+
+    <!--展示个人主页所有博客信息-->
+    <select id="getAllMyBlogs" resultMap="MyBlogs">
+        select *
+        from blog b,type t,mathwinner m
+        where b.typeid = t.id and m.account = b.account
+          and b.account=#{account}
+        order by b.createtime desc
+    </select>
+    <resultMap id="MyBlogs" type="com.mathwin.pojo.IndexPage">
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="views" column="views"/>
+        <result property="createTime" column="createtime"/>
+        <result property="description" column="description"/>
+        <result property="typeName" column="typename"/>
+        <result property="username" column="username"/>
+        <result property="headimg" column="headimg"/>
+    </resultMap>
+
+    <!--首页展示最近6条新的博客-->
+    <select id="getNewFiveBlogs" resultMap="IndexPage2">
+        select *
+        from blog b,type t,mathwinner m
+        where b.typeid = t.id and m.account = b.account
+        order by b.createtime desc
+            limit 5
+    </select>
+    <resultMap id="IndexPage2" type="com.mathwin.pojo.IndexPage">
+        <id property="id" column="id"/>
+        <result property="headimg" column="headimg"/>
+        <result property="title" column="title"/>
+        <result property="createTime" column="createtime"/>
+        <result property="typeName" column="typename"/>
+    </resultMap>
+</mapper>

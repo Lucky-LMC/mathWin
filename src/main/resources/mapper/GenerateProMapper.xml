@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mathwin.dao.IGenerateProDao">
+
+    <select id="generateProList" resultType="com.mathwin.pojo.GeneratePro">
+        select * from generatepro
+    </select>
+
+    <insert id="addGeneratePro">
+        insert into generatePro(name, problem, time) values(#{name}, #{problem}, #{time})
+    </insert>
+
+    <select id="queryGenerateProById" resultType="String">
+        select problem from generatepro where id = #{id}
+    </select>
+
+    <select id="queryProblemByChapter" resultType="problem">
+        <if test="chapter != null and chapter.size() > 0">
+            select * from problem where chapter in
+            <foreach item="item" collection="chapter" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="OneQuestion" resultType="com.mathwin.pojo.Problem">
+        select * from problem
+        order by rand()
+            limit 1;
+    </select>
+
+    <select id="getAnswerById" resultType="String">
+        select answer from problem where id = #{id}
+    </select>
+
+</mapper>

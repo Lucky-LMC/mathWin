@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MathJax Example</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<p>这是一个简单的数学公式: \( \sqrt{a^2 + b^2} \)。</p>
+<p>请在下方输入框输入 LaTeX 表达式：</p>
+<input type="" id="latexInput" oninput="renderMath()">
+<div id="output"></div>
+<!--<input type="text" id="output">-->
+
+<script>
+    function renderMath() {
+        var input = document.getElementById('latexInput').value;
+        if (input === "lim{x->0}(sinx/x)") {
+            input = "\\lim_{x \\to 0} \\frac{sinx}{x}"
+        }
+        var output = document.getElementById('output');
+        output.innerHTML = ''; // 清空输出区域
+
+        try {
+            var tex = '\\(' + input + '\\)'; // 使用 \\( 和 \\) 将 LaTeX 包裹起来
+            // var tex = '$$' + input + '$$';
+            output.innerHTML = tex;
+            MathJax.typeset(); // 触发 MathJax 渲染
+        } catch (err) {
+            console.error(err);
+        }
+    }
+</script>
+</body>
+</html>

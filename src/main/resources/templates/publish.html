@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+  <link rel="stylesheet" th:href="@{/css/blog.css}">
+  <title>发布视频-MathWin</title>
+  <!-- 请勿在项目正式环境中引用该 layui.css 地址 -->
+  <link th:href="@{/layui/css/layui.css}" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/publish.css}">
+  <style>
+    body{
+      background-image: url('https://static.nowcoder.com/images/res/banner/platForm/5.png');
+
+    }
+  </style>
+</head>
+<body>
+<!--导航-->
+<nav  class="ui inverted  attached segment top_mini top_shadow">
+  <!--LOGO<-->
+  <div class="ui container">
+    <div class="ui inverted secondary stackable menu" >
+      <h2 class="ui teal header item" style="font-family: 华文隶书">MatnWin</h2>
+      <!--头部菜单栏-->
+      <a href="#" th:href="@{/}" class="item"><i class="small home icon"></i>首页</a>
+      <a href="#" th:href="@{/video}" class="active item"><i class="small idea icon"></i>学习</a>
+      <a href="#" th:href="@{/bk}" class="item"><i class="small menu icon"></i>交流</a>
+      <a href="#" th:href="@{/problem}" class="item"><i class="small tags icon"></i>题库</a>
+      <a href="#" th:href="@{/gyw}" class="item"><i class="small info icon"></i>关于我</a>
+
+      <!--头部-右部的搜索框-->
+      <div class="right item">
+
+      </div>
+
+      <!--账号切换-->
+      <div class="menu">
+        <div class="ui dropdown item">
+          <div class="text">
+            <img th:if="${session['account'] != null}" class="ui  avatar rounded image" th:src="${session.mathWinner.getHeadimg()}">
+            <span th:if="${session['account'] != null}" th:text="${session.mathWinner.username}"></span>
+          </div>
+          <i th:if="${session['account'] == null}" class="dropdown icon">登陆/注册</i>
+          <i class="dropdown icon"></i>
+          <div class="menu">
+
+
+            <a th:if="${session['account'] == null}" onclick="login()" class="item">登录/注册</a>
+            <a th:if="${session['account'] != null}" onclick="lgout()" class="item">退出登录</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu">
+        <div class="ui dropdown item">
+          <i class="upload icon"></i>
+          <div class="text">
+            投稿
+          </div>
+          <i class="dropdown icon"></i>
+          <div class="menu">
+            <a th:href="@{/goBlogAdd}" class="item">博客投稿</a>
+            <a onclick="openPiblish()" class="item">视频投稿</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<form class="layui-form upload-form" th:action="@{/insertMp4}" method="post" enctype="multipart/form-data">
+  <div class="layui-upload">
+    <button type="button" class="layui-btn" id="ID-upload-demo">选择文件</button>
+    <input type="file" name="file" id="ID-upload-input" accept="video/mp4" style="display: none;">
+
+  </div>
+
+  <div class="layui-hide" id="ID-upload-demo-preview">
+    <hr>
+    <!-- 修改这里，添加 ID -->
+    <video id="video-preview" style="max-width: 100%" controls></video>
+  </div>
+
+  <div style="margin-top:30px " class="layui-form-item">
+    <!-- 下拉列表 -->
+    <label style="font-size: 20px" for="country">标签:</label>
+    <select  id="country" name="label">
+      <option value="函数极限与连续" selected>函数极限与连续</option>
+      <option value="一元函数微分学">一元函数微分学</option>
+      <option value="一元函数积分学">一元函数积分学</option>
+      <option value="向量代数与空间解析几何">向量代数与空间解析几何</option>
+      <option value="多元函数微分学">多元函数微分学</option>
+      <option value="多元函数积分学">多元函数积分学</option>
+      <option value="无穷级数">无穷级数</option>
+      <option value="微分方程与差分方程">微分方程与差分方程</option>
+      <option value="经济应用">经济应用</option>
+      <option value="行列式">行列式</option>
+      <option value="矩阵">矩阵</option>
+      <option value="向量">向量</option>
+      <option value="线性方程组">线性方程组</option>
+      <option value="特征值与特征向量">特征值与特征向量</option>
+      <option value="二次型">二次型</option>
+      <option value="随机事件和概率">随机事件和概率</option>
+      <option value="随机变量及其概率分布">随机变量及其概率分布</option>
+      <option value="多维随机变量及其分布">多维随机变量及其分布</option>
+      <option value="随机变量的数字特征">随机变量的数字特征</option>
+      <option value="大数定律和中心极限定理">大数定律和中心极限定理</option>
+      <option value="数理统计的基本概念">数理统计的基本概念</option>
+      <option value="参数估计">参数估计</option>
+      <option value="假设检验">假设检验</option>
+    </select>
+
+    <div class="layui-form-item layui-form-text" style="margin-top: 30px;">
+     <p style="font-size: 20px">简介</p>
+      <textarea required style="width: 100%;" name="intro" placeholder="请输入简介.......(若无简介请填写“无")
+                class="layui-textarea"></textarea>
+    </div>
+
+    <input type="text" name="account" th:value="${session['account']}" style="display: none">
+    <button type="submit" class="layui-btn" id="ID-upload-submit">上传</button>
+    <h2 style="color: red" th:text="${msg}"></h2>
+  </div>
+</form>
+
+<!--底部-->
+<footer class="ui inverted vertical segment foot_mini">
+  <div class="ui center aligned container">
+    <div class="ui inverted divided stackable grid">
+
+      <div class="four wide column">
+        <div class="ui inverted link list">
+          <div class="item">
+            <img   th:src="@{/img/π.jpg}" class="ui rounded image" style="width: 150px">
+          </div>
+        </div>
+      </div>
+
+      <div class="three wide column">
+        <h4 class="ui inverted header font_opacity">推荐博客</h4>
+        <div class="ui inverted link list">
+          <br>
+          <a  class="item">1.矩阵</a>
+          <a  class="item">2.向量</a>
+          <a  class="item">3.一元函数微分学</a>
+          <a  class="item">4.多元函数微分学</a>
+          <a  class="item">5.一元函数积分学</a>
+          <a  class="item">6.多元函数积分学</a>
+        </div>
+      </div>
+      <div class="three wide column">
+        <h4 class="ui inverted header font_opacity">推荐视频</h4>
+        <div class="ui inverted link list">
+          <br>
+          <a  class="item">每日一题一</a>
+          <a  class="item">每日一题二</a>
+          <a  class="item">每日一题三</a>
+          <a  class="item">每日一题四</a>
+          <a  class="item">每日一题五</a>
+          <a  class="item">每日一题六</a>
+        </div>
+      </div>
+
+      <div class="six wide column">
+        <h4 class="ui inverted header font_opacity">MathWin学习网站相关通知</h4>
+        <p class="font_text_spaced font_thin font_opacity">如若在本网站学习过程中发现任何Bug或者问题</p>
+        <p class="font_text_spaced font_thin font_opacity">请及时联系我们 邮箱如下</p>
+        <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i>1420366759@qq.com</p>
+        <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i> 461735200@qq.com</p>
+        <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i>2937745319@qq.com</p>
+      </div>
+    </div>
+    <div class="ui inverted section divider"></div>
+    <h4 class="font_text_spaced font_thin font_opacity"><i class="registered outline icon"></i>Mathwin带你突破考研数学</h4>
+    <p class="font_text_spaced font_thin font_opacity">2024.01.05<i class="long arrow alternate right icon"></i>2024.12.23</p>
+  </div>
+</footer>
+
+<!-- 请勿在项目正式环境中引用该 layui.js 地址 -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.4.1/semantic.min.js"></script>
+<script th:src="@{/layui/layui.js}"></script>
+<script>
+
+  /*登录和投稿切换下拉框*/
+  $('.ui.dropdown').dropdown({
+            on:'hover'
+          }
+  );
+  function login(){
+    window.location.href = 'http://localhost:8080/tologin';
+  }
+
+  function lgout(){
+    window.location.href = 'http://localhost:8080/lgout';
+  }
+
+
+  function openPiblish() {
+    // window.open
+    window.location.href = 'http://localhost:8080/publish';
+  }
+
+  layui.use(['upload', 'jquery'], function(){
+    var upload = layui.upload;
+    var $ = layui.$;
+
+    // 触发文件选择框
+    $('#ID-upload-demo').on('click', function(){
+      $('#ID-upload-input').trigger('click');
+    });
+
+    // 显示文件预览
+    $('#ID-upload-input').on('change', function(){
+      var file = this.files[0];
+      var reader = new FileReader();
+
+      reader.onload = function(e) {
+        $('#ID-upload-demo-preview').removeClass('layui-hide');
+        // 使用 video 标签显示视频预览
+        $('#video-preview').attr('src', e.target.result);
+      };
+
+      reader.readAsDataURL(file);
+    });
+  });
+
+
+</script>
+
+</body>
+</html>

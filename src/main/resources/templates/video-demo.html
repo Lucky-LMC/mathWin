@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+    <link rel="stylesheet" th:href="@{/css/blog.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <title>学习视频-MathWin</title>
+<style>
+
+</style>
+</head>
+<body>
+
+<!--导航-->
+<nav  class="ui inverted  attached segment top_mini top_shadow">
+    <!--LOGO<-->
+    <div class="ui container">
+        <div class="ui inverted secondary stackable menu" >
+            <h2 class="ui teal header item" style="font-family: 华文隶书">MatnWin</h2>
+            <!--头部菜单栏-->
+            <a href="#" th:href="@{/}" class="item"><i class="small home icon"></i>首页</a>
+            <a href="#" th:href="@{/video}" class="active item"><i class="small idea icon"></i>学习</a>
+            <a href="#" th:href="@{/bk}" class="item"><i class="small menu icon"></i>交流</a>
+            <a href="#" th:href="@{/problem}" class="item"><i class="small tags icon"></i>题库</a>
+            <a href="#" th:href="@{/gyw}" class="item"><i class="small info icon"></i>关于我</a>
+
+            <!--头部-右部的搜索框-->
+            <div class="right item">
+                <form th:action="@{/name}"  method="post">
+                    <div class="ui  icon inverted  action input">
+                        <input name="name" id="input" type="text"  placeholder="搜索......">
+                        <button type="submit" class="ui  icon button"><i class="search icon"></i></button>
+                    </div>
+                </form>
+            </div>
+
+            <!--账号切换-->
+            <div class="menu">
+                <div class="ui dropdown item">
+                    <div class="text">
+                        <img th:if="${session['account'] != null}" class="ui  avatar rounded image" th:src="${session.mathWinner.getHeadimg()}">
+                        <span th:if="${session['account'] != null}" th:text="${session.mathWinner.username}"></span>
+                    </div>
+                    <i th:if="${session['account'] == null}" class="dropdown icon">登陆/注册</i>
+                    <i class="dropdown icon"></i>
+                    <div class="menu">
+
+
+                        <a th:if="${session['account'] == null}" onclick="login()" class="item">登录/注册</a>
+                        <a th:if="${session['account'] != null}" onclick="lgout()" class="item">退出登录</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu">
+                <div class="ui dropdown item">
+                    <i class="upload icon"></i>
+                    <div class="text">
+                        投稿
+                    </div>
+                    <i class="dropdown icon"></i>
+                    <div class="menu">
+                        <a th:href="@{/goBlogAdd}" class="item">博客投稿</a>
+                        <a onclick="openPiblish()" class="item">视频投稿</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+<!--中间内容-->
+<div class="blog_container mid_mini">
+    <div class="ui container">
+        <div class="ui top attached segment">
+            <div class="ui horizontal link list">
+                <div class="item">
+                    <!--头像-->
+                    <img  th:src="${mathWinner.getHeadimg()}" class="ui avatar image">
+                </div>
+                <div class="item">
+                    <a href="#" class="header blog_font_name" th:text="${mathWinner.getUsername()}"></a>
+                </div>
+                <!--发布时间-->
+                <div class="item">
+                    <i class="calendar icon"></i>
+                    <div style="display: inline-block" th:text="${#dates.format(video.getDatetime(),'yyyy-MM-dd')}"></div>
+                </div>
+                <!--浏览次数-->
+                <div class="item">
+                    <i class="eye icon"></i>
+                    <div style="display: inline-block" th:text="${video.getViews()}" ></div>
+                </div>
+            </div>
+        </div>
+
+
+<div class="ui attached padded segment">
+    <!--内容区域-->
+    <div class="ui right aligned basic segment">
+        <div class="ui orange basic label">原创</div>
+    </div>
+
+    <div style="width: 1050px">
+        <h2 class="ui center aligned header" th:text="${video.getName()}"></h2>
+        <div id="content" class=" typo typo-selection blog_lr mid_lage" style="width:1200px ;">
+            <video style="margin-left: -50px" autoplay id="videoPlayer"  width="800" height="400" controls>
+                <source th:src="${video.getFileUrl()}+'.mp4'" type="video/mp4">
+                您的浏览器不支持视频标签
+            </video>
+            <p style="width: 810px;word-wrap: break-word;font-size: 20px;margin-left: -45px" th:text="${video.getIntro()}"></p>
+        </div>
+    </div>
+
+    <!--赞赏-->
+    <div class="ui center aligned basic segment">
+        <button id="payButton" class="ui green circular basic button">赞赏</button>
+    </div>
+    <div class="ui payQ flowing popup transition hidden">
+        <div class="ui orange basic label">
+            <div class="ui images" style="font-size:inherit !important;">
+                <!--支付宝-->
+                <div class="image">
+                    <img th:src="@{/img/right.png}" class="ui rounded bordered image" style="width: 150px">
+                    <div>支付宝</div>
+                </div>
+                <!--微信-->
+                <div class="image">
+                    <img th:src="@{/img/left.png}"  class="ui rounded bordered image" style="width: 180px">
+                    <div>微信</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="comment-container" class="ui bottom attached segment">
+    <!--评论区域列表-->
+    <div class="ui orange segment">
+        <div class="ui comments">
+            <h3 class="ui dividing header">评论</h3>
+            <div class="comment" th:each="videoComment : ${videoComments}">
+                <div class="ui horizontal link list">
+                    <div class="item">
+                        <!--头像-->
+                        <img th:if="${#strings.isEmpty(videoComment.getUsername1())}" th:src="${videoComment.getHeadimg()}" style="width: 40px" class="ui avatar image">
+                        <!--作者名-->
+                        <div th:if="${#strings.isEmpty(videoComment.getUsername1())}"  class="content">
+                            <a onclick="openPopup(this.getAttribute('date-2'),this.getAttribute('date-3'))"
+                               th:date-2="${videoComment.getContent()}"
+                               th:date-3="${videoComment.getAccount()}"
+                               class="header font_name" th:text="${videoComment.getUsername()}">
+                            </a>
+                        </div>
+                    </div>
+                    <!--发布时间-->
+                    <div class="item" th:if="${#strings.isEmpty(videoComment.getUsername1())}">
+                        <i class="calendar icon"></i><span th:text="${#dates.format(videoComment.getTime(),'yyyy-MM-dd')}"></span>
+                    </div>
+                </div>
+
+                <div th:if="${#strings.isEmpty(videoComment.getUsername1())}">
+                    <p class="font_size" th:text="${videoComment.getContent()}"></p>
+                </div>
+
+                <!--回复-->
+                <div class="ui horizontal link list" th:if="${videoComment.getUsername1()}!='' and ${videoComment.getUsername1()}!=null">
+                    <div class="item">
+                        <!--头像-->
+                        <img th:if="${videoComment.getUsername1()}!='' and ${videoComment.getUsername1()}!=null"
+                             style="width: 40px;margin-left: 30px" th:src="${videoComment.getHeadimg1()}" class="ui avatar image">
+                        <!--作者名-->
+                        <div th:if="${videoComment.getUsername1()}!='' and ${videoComment.getUsername1()}!=null" style="margin-left: 30px"
+                             class="content">
+                            <a onclick="openPopup(this.getAttribute('date-2'),this.getAttribute('date-3'))"
+                               th:date-2="${videoComment.getContent1()}"
+                               th:date-3="${videoComment.getAccount1()}"
+                               class="header font_name"
+                               th:text="${videoComment.getUsername1() + ' -  回复 - ' + videoComment.getUsername()+'-' + videoComment.getContent()}">
+                            </a>
+<!--                            &lt;!&ndash;头像&ndash;&gt;-->
+<!--                            <img th:if="${videoComment.getUsername1()}!='' and ${videoComment.getUsername1()}!=null"-->
+<!--                                 style="width: 40px;margin-left: 30px" th:src="${videoComment.getHeadimg()}" class="ui avatar image">-->
+                        </div>
+                    </div>
+                    <!--发布时间-->
+                    <div style="width: 100px" class="item" th:if="${videoComment.getUsername1()}!='' and ${videoComment.getUsername1()}!=null">
+                        <i class="calendar icon"></i><span th:text="${#dates.format(videoComment.getTime1(),'yyyy-MM-dd')}"></span>
+                    </div>
+                </div>
+
+                <div th:if="${videoComment.getUsername1()}!='' and ${videoComment.getUsername1()}!=null" style="margin-left: 30px">
+                    <p class="font_size" th:text="${videoComment.getContent1()}"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <!--评论框-->
+        <div class="ui form">
+            <div class="filed">
+                <textarea id="content1" name="content" placeholder="请输入评论信息......."></textarea>
+                <input id="videoId" name="videoId" th:value="${video.getId()}" style="display: none">
+            </div><br>
+
+            <div class="field">
+                <button onclick="opn()" class="ui right green button"><i class="edit icon" ></i>提交评论</button>
+                </tton>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="popup" class="popup">
+    <!--回复框-->
+    <div class="ui form">
+
+        <div class="field">
+            <button class="ui icon right floated button" onclick="closePopup()">
+                <i class="close icon"></i>
+            </button>
+        </div>
+
+        <div class="filed">
+            <textarea id="content2" name="content" placeholder="请输入评论信息......."></textarea>
+            <input id="videoId2" name="videoId" th:value="${video.getId()}" style="display: none">
+        </div><br>
+
+        <div class="field">
+            <button onclick="opn1()" class="ui right green button"><i class="edit icon" ></i>提交评论</button>
+            </tton>
+        </div>
+    </div>
+</div>
+<!--底部-->
+<footer class="ui inverted vertical segment foot_mini">
+    <div class="ui center aligned container">
+        <div class="ui inverted divided stackable grid">
+
+            <div class="four wide column">
+                <div class="ui inverted link list">
+                    <div class="item">
+                        <img   th:src="@{/img/π.jpg}" class="ui rounded image" style="width: 150px">
+                    </div>
+                </div>
+            </div>
+
+            <div class="three wide column">
+                <h4 class="ui inverted header font_opacity">推荐博客</h4>
+                <div class="ui inverted link list">
+                    <br>
+                    <a  class="item">1.矩阵</a>
+                    <a  class="item">2.向量</a>
+                    <a  class="item">3.一元函数微分学</a>
+                    <a  class="item">4.多元函数微分学</a>
+                    <a  class="item">5.一元函数积分学</a>
+                    <a  class="item">6.多元函数积分学</a>
+                </div>
+            </div>
+            <div class="three wide column">
+                <h4 class="ui inverted header font_opacity">推荐视频</h4>
+                <div class="ui inverted link list">
+                    <br>
+                    <a  class="item">每日一题一</a>
+                    <a  class="item">每日一题二</a>
+                    <a  class="item">每日一题三</a>
+                    <a  class="item">每日一题四</a>
+                    <a  class="item">每日一题五</a>
+                    <a  class="item">每日一题六</a>
+                </div>
+            </div>
+
+            <div class="six wide column">
+                <h4 class="ui inverted header font_opacity">MathWin学习网站相关通知</h4>
+                <p class="font_text_spaced font_thin font_opacity">如若在本网站学习过程中发现任何Bug或者问题</p>
+                <p class="font_text_spaced font_thin font_opacity">请及时联系我们 邮箱如下</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i>1420366759@qq.com</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i> 461735200@qq.com</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i>2937745319@qq.com</p>
+            </div>
+        </div>
+        <div class="ui inverted section divider"></div>
+        <h4 class="font_text_spaced font_thin font_opacity"><i class="registered outline icon"></i>Mathwin带你突破考研数学</h4>
+        <p class="font_text_spaced font_thin font_opacity">2024.01.05<i class="long arrow alternate right icon"></i>2024.12.23</p>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.4.1/semantic.min.js"></script>
+<script th:src="@{/layui/layui.js}"></script>
+<script th:inline="javascript">
+    /*登录和投稿切换下拉框*/
+    $('.ui.dropdown').dropdown({
+            on:'hover'
+        }
+    );
+
+    function login(){
+        window.location.href = 'http://localhost:8080/tologin';
+    }
+
+    function lgout(){
+        window.location.href = 'http://localhost:8080/lgout';
+    }
+
+
+    function openPiblish() {
+        // window.open
+        window.location.href = 'http://localhost:8080/publish';
+    }
+
+    // 弹窗
+    function openPopup(content,account) {
+        var popup = document.getElementById('popup');
+        popup.style.display = 'block';
+
+        globalContent = content;
+        globalAccount = account;
+
+    }
+    //关闭弹窗
+    function closePopup() {
+        var popup = document.getElementById('popup');
+        popup.style.display = 'none';
+    }
+
+
+
+
+    const video = document.getElementById('videoPlayer');
+    let isVideoVisible = false;
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.intersectionRatio > 0) {
+                // 视频元素进入视窗
+                isVideoVisible = true;
+                if (document.pictureInPictureEnabled && !document.pictureInPictureElement) {
+                    video.requestPictureInPicture();
+                }
+            } else {
+                // 视频元素离开视窗
+                isVideoVisible = false;
+                if (document.pictureInPictureElement) {
+                    document.exitPictureInPicture();
+                }
+            }
+        });
+    }, { threshold: 0.5 }); // 50% 或更多部分的视频进入视窗时触发
+
+    // 监测视频元素的可见性
+    observer.observe(video);
+
+
+
+
+    function opn(){
+        var comment = document.getElementById('content1').value;
+        var videoId = document.getElementById("videoId").value;
+        window.location.href = 'http://localhost:8080/comment/'+videoId+'/'+comment;
+    }
+
+    function opn1(){
+
+        var comment = document.getElementById('content2').value;
+        var videoId = document.getElementById("videoId2").value;
+
+        window.location.href = 'http://localhost:8080/comment1/' + comment + '/' + videoId + '/' + globalAccount + '/' + globalContent;
+    }
+</script>
+</script>
+</body>
+</html>

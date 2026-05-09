@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MathWin管理系统</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport"
+          content="width=device-width,user-scalable=yes, minimum-scale=0.4, initial-scale=0.8,target-densitydpi=low-dpi" />
+
+<!--    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />-->
+<!--    <script type="text/javascript" th:src="@{/backNew/static/lib/jquery/jquery.min.js}"></script>-->
+    <link rel="stylesheet" th:href="@{/backNew/static/css/font.css}">
+    <link rel="stylesheet" th:href="@{/backNew/static/css/xadmin.css}">
+    <script th:src="@{/backNew/static/lib/layui/layui.js}" charset="utf-8"></script>
+    <script type="text/javascript" th:src="@{/backNew/static/js/xadmin.js}"></script>
+    <script type="text/javascript"
+            src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.0/echarts.min.js"></script>
+    <script type="text/javascript" th:src="@{/js/jquery-1.7.2.js}"></script>
+
+</head>
+<style type="text/css">
+    .grid-demo {
+        height: 300px;
+        border: 1px solid #f2f2f2
+    }
+</style>
+<body>
+<div class="x-body">
+    <blockquote class="layui-elem-quote">MathWin</blockquote>
+    <div class="layui-row">
+        <div class="layui-col-xs6">
+            <div class="grid-demo grid-demo-bg1" id="dom1"></div>
+        </div>
+        <div class="layui-col-xs6">
+            <div class="grid-demo grid-demo-bg1">6/12</div>
+        </div>
+        <div class="layui-col-xs12">
+            <div class="grid-demo grid-demo-bg1" id="dom2"></div>
+        </div>
+    </div>
+
+</div>
+<script>
+    // 基于准备好的dom，初始化echarts实例
+    var myChart = echarts.init(document.getElementById('dom1'));
+    //生成饼状图
+    $.get("http://localhost:8080/getPieData",function(data){
+        var option1 = {
+            series : [ {
+                type : 'pie',
+                data :data} ]
+        };
+        myChart.setOption(option1);
+    })
+
+    //生成柱状图
+    // 基于准备好的dom，初始化echarts实例
+    var myChart1 = echarts.init(document.getElementById('dom2'));
+
+    $.get("http://localhost:8080/getBarData",function(data){
+        // 指定图表的配置项和数据
+        var option = {
+            title : {
+                //text : 'ECharts 入门示例'
+            },
+            tooltip : {},
+            legend : {
+                //data : [ '销量' ]
+            },
+            xAxis : {
+                data : data.data1
+            },
+            yAxis : {},
+            series : [ {
+                name : '极限',
+                type : 'bar',
+                data :data.data2
+            },
+                {
+                    name : '一元微分',
+                    type : 'bar',
+                    data :data.data3
+                }
+            ]
+        };
+        // 使用刚指定的配置项和数据显示图表。
+        myChart1.setOption(option);
+    })
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mathwin.dao.VideoDao">
+    <insert id="insertMp4">
+        insert into Video(file_url,name,label,intro,account,views,datetime)
+        values (#{video.fileUrl}, #{video.name},#{video.label},#{video.intro},#{video.account},#{video.views},#{video.datetime})
+    </insert>
+
+    <select id="videoList" resultType="video">
+        select * from video
+    </select>
+
+    <select id="queryVideoById" resultType="video">
+        select * from video where id=#{id}
+    </select>
+
+    <select id="loadMoreVideos" parameterType="map" resultType="Video">
+        SELECT * FROM video order by views desc LIMIT #{start}, #{pageSize}
+    </select>
+
+    <select id="queryVideoByLabel" resultType="video">
+        select * from video  where label like CONCAT('%', #{label}, '%') order by views desc LIMIT #{start}, #{pageSize}
+    </select>
+
+    <select id="queryVideosByName" resultType="video">
+        SELECT * FROM video WHERE name LIKE CONCAT('%', #{name}, '%') order by views desc LIMIT #{start}, #{pageSize}
+    </select>
+
+    <update id="updateVideoViewsByViews">
+        update video set views=views+1 where id=#{id}
+    </update>
+
+    <select id="queryVideoByviews" resultType="video">
+        select * from video order by views desc
+    </select>
+
+    <select id="queryVideoByDatetime" resultType="video">
+        select * from video order by datetime desc
+    </select>
+
+    <select id="queryVideoByAccount" resultType="video">
+        select * from video  where account=#{account} order by views desc LIMIT #{start}, #{pageSize}
+    </select>
+</mapper>

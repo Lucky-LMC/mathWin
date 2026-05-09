@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mathwin.dao.IProblemSetDao">
+
+    <select id="problemSet" resultType="com.mathwin.pojo.ProblemSet">
+        select * from problemset where id = #{id}
+    </select>
+
+    <select id="queryProblemSetByAc" resultType="com.mathwin.pojo.ProblemSet">
+        select * from problemset where account = #{account}
+    </select>
+
+    <update id="modifyProblemSet">
+        update problemset set problemsthree = #{problemThreeNew} where id = #{id}
+    </update>
+
+    <insert id="addProblemSet">
+        insert into problemset(name, problemsone, problemstwo, problemsthree, account) values (#{name}, #{problemThree}, #{problemThree}, #{problemThree}, #{account})
+    </insert>
+
+</mapper>

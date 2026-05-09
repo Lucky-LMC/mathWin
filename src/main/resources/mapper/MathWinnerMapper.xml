@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mathwin.dao.MathWinnerDao">
+    <insert id="insertMathWinner">
+        insert into mathwinner(username,account,password,registeTime)
+        values (#{mathWinner.username},#{mathWinner.account},#{mathWinner.password},#{mathWinner.registeTime})
+    </insert>
+
+    <select id="queryMathWinner" resultType="mathWinner">
+        select * from mathwinner
+    </select>
+
+    <select id="queryMathWinnerPasswordByAccount" resultType="String">
+        select password from mathwinner where account=#{account}
+    </select>
+
+    <select id="queryMathWinnerByAccount" resultType="mathWinner">
+        select * from mathwinner where account=#{account}
+    </select>
+
+    <update id="updateMathWinner">
+        update mathwinner set username=#{mathWinner.username},
+                              gender=#{mathWinner.gender},
+                              registetime=#{mathWinner.registeTime},
+                              birthday=#{mathWinner.birthday},
+                              motto=#{mathWinner.motto},
+                              headimg=#{mathWinner.headimg} where account=#{mathWinner.account}
+    </update>
+
+</mapper>

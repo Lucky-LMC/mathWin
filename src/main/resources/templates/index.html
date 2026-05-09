@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+    <link rel="stylesheet" href="/css/blog.css">
+    <title>首页-MathWin</title>
+</head>
+<body>
+<!--导航-->
+<nav  class="ui inverted  attached segment top_mini top_shadow">
+    <!--LOGO<-->
+    <div class="ui container">
+        <div class="ui inverted secondary stackable menu" >
+            <h2 class="ui teal header item" style="font-family: 华文隶书">MatnWin</h2>
+            <!--头部菜单栏-->
+            <a href="#" th:href="@{/}" class="item"><i class="small home icon"></i>首页</a>
+            <a href="#" th:href="@{/video}" class=" item"><i class="small idea icon"></i>学习</a>
+            <a href="#" th:href="@{/bk}" class="active item"><i class="small menu icon"></i>交流</a>
+            <a href="#" th:href="@{/problem}" class="item"><i class="small tags icon"></i>题库</a>
+            <a href="#" th:href="@{/gyw}" class="item"><i class="small info icon"></i>关于我</a>
+            <!--头部-右部的搜索框-->
+            <div class="right item">
+                <form th:action="@{/query}"  method="post">
+                    <div class="ui  icon inverted  action input">
+                        <input name="query" id="input" type="text"  placeholder="搜索......">
+                        <button type="submit" class="ui  icon button"><i class="search icon"></i></button>
+                    </div>
+                </form>
+            </div>
+            <!--账号切换-->
+            <div class="menu">
+                <div class="ui dropdown item">
+                    <div class="text">
+                        <img th:if="${session['account'] != null}" class="ui  avatar rounded image" th:src="${session.mathWinner.getHeadimg()}">
+                        <span th:if="${session['account'] != null}" th:text="${session.mathWinner.username}"></span>
+                    </div>
+                    <i th:if="${session['account'] == null}" class="dropdown icon">登陆/注册</i>
+                    <i class="dropdown icon"></i>
+                    <div class="menu">
+
+
+                        <a th:if="${session['account'] == null}" onclick="login()" class="item">登录/注册</a>
+                        <a th:if="${session['account'] != null}" onclick="lgout()" class="item">退出登录</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu">
+                <div class="ui dropdown item">
+                    <i class="upload icon"></i>
+                    <div class="text">
+                        投稿
+                    </div>
+                    <i class="dropdown icon"></i>
+                    <div class="menu">
+                        <a th:href="@{/goBlogAdd}" class="item">博客投稿</a>
+                        <a onclick="openPiblish()" class="item">视频投稿</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!--中间内容-->
+<div class="mid_container mid_mini">
+
+    <div class="ui container" style="width:1200px;">
+        <div class="ui stackable grid">
+            <!--左边博客区域-->
+            <div class="eleven wide column" style="width: 75.75% !important;">
+                <!--头部-->
+                <div class="ui top attached segment">
+                    <div class="ui middle aligned two column grid">
+                        <div class="column">
+                            <div class="ui teal header">
+                                博客
+                            </div>
+                        </div>
+                        <div class="right aligned column">
+                            共<h2 class="ui orange header mid_block font_thin" th:text="${session.totalBLogs}"></h2>篇
+                        </div>
+                    </div>
+                </div>
+                <!--内容-->
+                <div class="ui attached segment ">
+                    <div class="ui padded vertical segment mid_lage" th:each="blog : ${blogPageInfo.list}">
+                        <div class="ui grid">
+                            <div class="sixteen wide column">
+                                <div class="ui grid">
+                                    <div class="eleven wide column">
+                                        <div class="ui horizontal link list">
+                                            <div class="item">
+                                                <!--头像-->
+                                                <img  th:src="@{${blog.headimg}}" class="ui avatar image">
+                                                <!--作者名-->
+                                                <div class="content"><a href="#" class="header font_name" th:text="${blog.username}"></a></div>
+                                            </div>
+                                            <!--发布时间-->
+                                            <div class="item" style="color:rgb(3 3 3 / 50%);">
+                                                <i class="calendar icon"></i><span th:text="${#dates.format(blog.createTime,'yyyy-MM-dd')}"></span>
+                                            </div>
+                                            <!--浏览次数-->
+                                            <div class="item" style="color: rgb(3 3 3 / 50%);">
+                                                <i class="eye icon"></i><span th:text="${blog.views}" ></span>次
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--标题-->
+                                <h3 class="ui header"style="color: #0c1021bf" th:text="${blog.title}"></h3>
+                                <!--描述-->
+                                <a th:href="@{/blog/{id}(id=${blog.id})}">
+                                    <p class="font_size" th:text="|${blog.description}......|"></p>
+                                </a>
+                                <div class="main_lr">
+                                    <div class="ui basic teal label" th:text="${blog.typeName}">方法论</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--博客内容-->
+                <div class="ui bottom attached segment">
+                    <div class="ui middle aligned three column grid" >
+                        <div class="column">
+                            <a th:href="@{/bk/(pageNum=${blogPageInfo.hasPreviousPage}?${blogPageInfo.prePage}:1)}" th:unless="${blogPageInfo.isFirstPage}" class="ui teal mini basic button" >上一页</a>
+                        </div>
+                        <div class="column">
+                            <p>第<span th:text="${blogPageInfo.pageNum}"></span>/<span th:text="${blogPageInfo.pages}"></span>页</p>
+                        </div>
+                        <div class="right aligned column">
+                            <a th:href="@{/bk/(pageNum=${blogPageInfo.hasNextPage}?${blogPageInfo.nextPage}:${blogPageInfo.pages})}" th:unless="${blogPageInfo.isLastPage}" class="ui teal mini basic button">下一页</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--右边分类区域-->
+            <!--top-->
+            <div class="five wide column" style="width: 24.25% !important;">
+                <!--分类-->
+                <div class="ui top attached segment secondary">
+                    <div class="ui center aligned header">
+                        <h4>分类<i class="sort amount down icon"></i></h4>
+                        </divclass>
+                    </div>
+                    <!--2-->
+                    <div class="ui basic teal segment">
+                        <div class="ui fluid vertical menu" th:each="type : ${typePageInfo.list}">
+                            <a href="#" style="color: #00B5AD"  th:href="@{/queryBlogByTypeName/{typename}(typename=${type.typeName})}" class=" item" th:text="${type.typeName}">函数极限<div class="ui teal label" ></div></a>
+                        </div>
+                    </div>
+                </div>
+                <!--分类的分页-->
+                <div class="ui bottom attached segment">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+
+<!--右下角快捷按钮-->
+<div class="blog_button_position blog_button_position_size">
+    <div class="ui vertical icon buttons">
+        <a  href="#" class="ui green icon button"><i class="angle double up icon button"></i></a>
+    </div>
+</div>
+<!--底部-->
+<footer class="ui inverted vertical segment foot_mini">
+    <div class="ui center aligned container">
+        <div class="ui inverted divided stackable grid">
+
+            <div class="four wide column">
+                <div class="ui inverted link list">
+                    <div class="item">
+                        <img   th:src="@{/img/π.jpg}" class="ui rounded image" style="width: 150px">
+                    </div>
+                </div>
+            </div>
+
+            <div class="three wide column">
+                <h4 class="ui inverted header font_opacity">推荐博客</h4>
+                <div class="ui inverted link list">
+                    <br>
+                    <a  class="item">1.矩阵</a>
+                    <a  class="item">2.向量</a>
+                    <a  class="item">3.一元函数微分学</a>
+                    <a  class="item">4.多元函数微分学</a>
+                    <a  class="item">5.一元函数积分学</a>
+                    <a  class="item">6.多元函数积分学</a>
+                </div>
+            </div>
+            <div class="three wide column">
+                <h4 class="ui inverted header font_opacity">推荐视频</h4>
+                <div class="ui inverted link list">
+                    <br>
+                    <a  class="item">每日一题一</a>
+                    <a  class="item">每日一题二</a>
+                    <a  class="item">每日一题三</a>
+                    <a  class="item">每日一题四</a>
+                    <a  class="item">每日一题五</a>
+                    <a  class="item">每日一题六</a>
+                </div>
+            </div>
+
+            <div class="six wide column">
+                <h4 class="ui inverted header font_opacity">MathWin学习网站相关通知</h4>
+                <p class="font_text_spaced font_thin font_opacity">如若在本网站学习过程中发现任何Bug或者问题</p>
+                <p class="font_text_spaced font_thin font_opacity">请及时联系我们 邮箱如下</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i>1420366759@qq.com</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i> 461735200@qq.com</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i>2937745319@qq.com</p>
+            </div>
+        </div>
+        <div class="ui inverted section divider"></div>
+        <h4 class="font_text_spaced font_thin font_opacity"><i class="registered outline icon"></i>Mathwin带你突破考研数学</h4>
+        <p class="font_text_spaced font_thin font_opacity">2024.01.05<i class="long arrow alternate right icon"></i>2024.12.23</p>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.4.1/semantic.min.js"></script>
+<script>
+
+    /*登录和投稿切换下拉框*/
+    $('.ui.dropdown').dropdown({
+            on:'hover'
+        }
+    );
+
+    function login(){
+        window.location.href = 'http://localhost:8080/tologin';
+    }
+
+    function lgout(){
+        window.location.href = 'http://localhost:8080/lgout';
+    }
+
+    function openPiblish() {
+        // window.open
+        window.location.href = 'http://localhost:8080/publish';
+    }
+</script>
+</body>
+</html>

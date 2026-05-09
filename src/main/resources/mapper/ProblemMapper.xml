@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mathwin.dao.IProblemDao">
+
+    <select id="problemList" resultType="com.mathwin.pojo.Problem">
+        select * from problem
+    </select>
+    <select id="problemListByPage" resultType="com.mathwin.pojo.Problem">
+        select * from problem limit #{page}, #{pageSize}
+    </select>
+    <select id="countProblemList" resultType="int">
+        SELECT count(*) from problem
+    </select>
+
+    <select id="queryProByLabel" resultType="com.mathwin.pojo.Problem">
+        select * from problem where label like concat('%', #{search}, '%') or content like concat('%', #{search}, '%')
+    </select>
+    <select id="queryProByLabelPage" resultType="com.mathwin.pojo.Problem">
+        select * from problem where label like concat('%', #{search}, '%') or content like concat('%', #{search}, '%') limit #{page}, #{pageSize}
+    </select>
+    <select id="countProblemListByLabel" resultType="int">
+        SELECT count(*) from problem where label like concat('%', #{search}, '%') or content like concat('%', #{search}, '%')
+    </select>
+
+    <select id="queryProByChapter" resultType="com.mathwin.pojo.Problem">
+        select * from problem where chapter = #{chapter}
+    </select>
+    <select id="queryProByChapterPage" resultType="com.mathwin.pojo.Problem">
+        select * from problem where chapter = #{chapter} limit #{page}, #{pageSize}
+    </select>
+    <select id="countProblemListByChapter" resultType="int">
+        SELECT count(*) from problem where chapter = #{chapter}
+    </select>
+
+    <select id="queryProByIds" parameterType="java.util.List" resultType="com.mathwin.pojo.Problem">
+        select * from problem
+        where id in
+        <foreach item="id" collection="problemIdList" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+    <select id="queryProByIdsPage" parameterType="java.util.List" resultType="com.mathwin.pojo.Problem">
+        select * from problem
+        where id in
+        <foreach item="id" collection="problemIdList" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        limit #{page}, #{pageSize}
+    </select>
+    <select id="countqueryProByIds" parameterType="java.util.List" resultType="int">
+        select count(*) from problem
+        where id in
+        <foreach item="id" collection="problemIdList" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="queryProNotIds" parameterType="java.util.List" resultType="com.mathwin.pojo.Problem">
+        select * from problem
+        where id not in
+        <foreach item="id" collection="userPassList" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+    <select id="queryProNotIdsPage" parameterType="java.util.List" resultType="com.mathwin.pojo.Problem">
+        select * from problem
+        where id not in
+        <foreach item="id" collection="userPassList" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        limit #{page}, #{pageSize}
+    </select>
+    <select id="countQueryProNotIds" parameterType="java.util.List" resultType="int">
+        select count(*) from problem
+        where id not in
+        <foreach item="id" collection="userPassList" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="queryContentById" resultType="String">
+        select content from problem where id = #{id}
+    </select>
+
+    <select id="queryProblemByChapter" resultType="problem">
+        <if test="chapter != null and chapter.size() > 0">
+            select * from problem where chapter in
+            <foreach item="item" collection="chapter" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+</mapper>

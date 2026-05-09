@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>数学编辑器-MathWin</title>
+    <style>
+        .container-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .tool-bar button {
+            border-radius: 4px;
+            background-color: white;
+            border: none;
+            padding: 7px 0;
+            cursor: pointer;
+        }
+        .tool-bar button:hover {
+            background-color: rgb(128, 128, 128);
+        }
+
+        /* 左右各占50%的宽度 */
+        .container {
+            width: 100%;
+            display: flex;
+        }
+
+        /* 左边占50%宽度 */
+        .left {
+            width: 40%;
+            resize: both; /* 允许文本域水平和垂直调整大小 */
+            overflow: auto; /* 添加滚动条以便容纳调整后的大小 */
+            margin-left: 233px;
+        }
+
+        /* 文本域填满整个容器 */
+        textarea {
+            width: calc(100% - 10px); /* 计算文本域宽度以留出一些空间 */
+            height: calc(100vh - 20px); /* 使用视窗高度作为文本域的高度 */
+            box-sizing: border-box; /* 让边框和填充包含在总宽度内 */
+            resize: both; /* 允许文本域水平和垂直调整大小 */
+            border: 1px solid black; /* 设置边框为黑色 */
+            padding: 5px; /* 添加填充以便容纳调整后的大小 */
+        }
+
+        /* 右边区域 */
+        .right {
+            flex: 1; /* 填充剩余空间 */
+        }
+    </style>
+
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" type="text/css" href="../static/css/editor.css" th:href="@{/css/editor.css}">
+    <link rel="stylesheet" href="../static/icons/iconfont.css" th:href="@{/icons/iconfont.css}">
+    <link th:href="@{/layui/lib/layui/css/layui.css}" rel="stylesheet">
+    <script type="text/javascript" th:src="@{/js/jquery-1.7.2.js}"></script>
+
+</head>
+<body>
+<div class="container">
+
+    <nav class="shell close">
+        <header>
+            <div class="image-text">
+                <span class="image">
+                    <img th:src="@{/img/shu.png}" alt="">
+                </span>
+                <div class="text logo-text">
+                    <span class="name">MathWin</span>
+                </div>
+            </div>
+            <i class="iconfont icon-xiangyoujiantou toggle"></i>
+        </header>
+        <div class="menu-bar">
+            <!-- 小圆球 -->
+            <!--            <i class="iconfont icon-xiangyoujiantou toggle"></i>-->
+            <div class="menu">
+                <hr/>
+
+                <li class="mode">
+                    <div class="sun-moon">
+                        <i class="iconfont icon-fchanshujisuan icon"></i>
+                    </div>
+                    <span class="mode-text text">题目</span>
+                </li>
+
+                <ul class="menu-links">
+                    <li class="nav-link">
+                        <a th:href="@{/editorShow(id=${session.id})}">
+                            <i class="iconfont icon-hanshu icon"></i>
+                            <span class="text nac-text">题目详情</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-link">
+                        <a th:href="@{/editorShowSelf(id=${session.id})}">
+                            <i class="iconfont icon-hanshu1 icon"></i>
+                            <span class="text nac-text">我的解</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-link">
+                        <a th:href="@{/editorShowOfficial(id=${session.id})}">
+                            <i class="iconfont icon-Shanshushengchengxian icon"></i>
+                            <span class="text nac-text">官方解</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-link">
+                        <a href="#">
+                            <i class="iconfont icon-taolun icon"></i>
+                            <span class="text nac-text">讨论</span>
+                        </a>
+                    </li>
+
+                    <hr/>
+
+                    <!-- 真·数学编辑器 -->
+                    <li class="nav-link">
+                        <a th:href="@{/mathEditor(id=${session.id})}">
+                            <i class="iconfont icon--mathematics icon"></i>
+                            <span class="text nac-text">编辑器</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-link">
+                        <a th:href="@{/editor(id=${session.id})}">
+                            <i class="iconfont icon-edit icon"></i>
+                            <span class="text nac-text">草稿纸</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-link">
+                        <a href="#">
+                            <i class="iconfont icon-tianjia icon"></i>
+                            <span class="text nac-text">添加</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="bottom-content">
+                <li class="">
+                    <a th:href="@{/problem}">
+                        <i class="iconfont icon-tuichu icon"></i>
+                        <span class="text nac-text">退出</span>
+                    </a>
+                </li>
+                <li class="mode">
+                        <span class="image">
+                            <img th:if="${session['account'] != null}" th:src="${session.mathWinner.getHeadimg()}" alt="">
+                        </span>
+                    <span class="mode-text text"  th:text="${session.mathWinner.getUsername()}"></span>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 将表示是包裹在 \begin{align} 和 \end{align}中即可 -->
+    <div class="left">
+        <form th:action="@{/addParse}" method="get">
+            <textarea name="parse" style="font-size: 20px; margin-top: 30px" id="latexInput" oninput="renderMath()" placeholder="请在此处编写latex语法 右侧会自动生成数学公式">
+
+            </textarea> <!-- 左边的文本域 -->
+            <!-- 假保存 真修改 即update -->
+<!--            <button type="submit">更新题解</button>-->
+            <button type="submit" class="layui-btn layui-bg-blue">更新题解</button>
+        </form>
+    </div>
+    <div class="right" id="output">
+        <!-- 右边内容 -->
+    </div>
+</div>
+
+<!-- 请勿在项目正式环境中引用该 layui.js 地址 -->
+<script th:src="@{/layui/lib/layui/layui.all.js}"></script>
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var textarea = document.getElementById('latexInput'); // 替换为你的 textarea 元素的 ID
+        textarea.value = textarea.value.trim();
+    });
+
+    // left
+    const body = document.querySelector('body'),
+        shell = body.querySelector('nav'),
+        toggle = body.querySelector(".toggle"),
+        searchBtn = body.querySelector(".search-box"),
+        modeSwitch = body.querySelector(".toggle-switch"),
+        modeText = body.querySelector(".mode-text");
+    shell.classList.remove("close"); // 初始时为开启状态 故移除“关闭”
+    // 点击toggle元素时触发事件
+    toggle.addEventListener("click", () => {
+        // 切换shell元素的close类
+        shell.classList.toggle("close");
+    })
+    // 点击searchBtn元素时触发事件
+    searchBtn.addEventListener("click", () => {
+        // 移除shell元素的close类
+        shell.classList.remove("close");
+    })
+
+    // 点击modeSwitch元素时触发事件
+    modeSwitch.addEventListener("click", () => {
+        // 切换body元素的dark类
+        body.classList.toggle("dark");
+        // 如果body元素包含dark类
+        if (body.classList.contains("dark")) {
+            modeText.innerText = "白日模式";
+        } else {
+            modeText.innerText = "夜间模式";
+        }
+    });
+
+    function renderMath() {
+        var input = document.getElementById('latexInput').value;
+        // 有时候自定义的表达式无法对应是因为有多余的空格
+        if (input === "lim{x->0}(sinx/x)") {
+            input = "\\lim_{x \\to 0} \\frac{sinx}{x}"
+        }
+        var output = document.getElementById('output');
+        output.innerHTML = ''; // 清空输出区域
+
+        try {
+            // var tex = '\\(' + input + '\\)'; // 使用 \\( 和 \\) 将 LaTeX 包裹起来
+            var tex = '$$' + input + '$$';
+            output.innerHTML = tex;
+            MathJax.typeset(); // 触发 MathJax 渲染
+        } catch (err) {
+            console.error(err);
+        }
+    }
+</script>
+
+</body>
+</html>

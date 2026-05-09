@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>注册-MathWin</title>
+
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="">
+    <meta name="MobileOptimized" content="320">
+    <!--Start Style -->
+    <link rel="stylesheet" type="text/css" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" href="https://www.jq22.com/jquery/bootstrap-4.2.1.css">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/auth.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+
+    <style>
+        body{
+            background-image: url('https://static.nowcoder.com/images/res/banner/platForm/5.png');
+        }
+    </style>
+</head>
+<body>
+<div class="ad-auth-wrapper">
+  <div class="ad-auth-box" style="width:550px">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+      <div class="ad-auth-content">
+        <form th:action="@{/register}" method="post">
+          <a th:href="@{video}" class="ad-auth-logo"><h1 >MathWin</h1></a>
+          <h2><span class="primary">Hello,</span>Welcome!</h2>
+
+          <div class="ad-auth-form">
+            <div class="ad-auth-feilds mb-30">
+              <input type="text" placeholder="用户名" class="ad-input" name="username" required/>
+              <div class="ad-auth-icon">
+              </div>
+            </div>
+            <div class="ad-auth-feilds mb-30">
+              <input type="text" placeholder="账户" class="ad-input" name="account" required/>
+              <div class="ad-auth-icon">
+              </div>
+            </div>
+            <div class="ad-auth-feilds">
+              <input type="password" placeholder="密码" class="ad-input" name="password" required/>
+              <div class="ad-auth-icon">
+              </div>
+            </div>
+          </div>
+          <div class="ad-auth-btn"><button type="submit" class="btn btn-primary squer-btn mt-2 mr-2">Sign up</button></div>
+          <p class="ad-register-text">已经有账号 ? <a th:href="@{/tologin}">登录</a></p>
+        </form>
+        <p style="color:red"
+           th:if="${not #strings.isEmpty(msg)}"
+           th:text="${msg}">
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+</body>
+</html>

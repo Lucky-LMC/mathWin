@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mathwin.dao.IUserPassDao">
+
+    <select id="userPass" resultType="com.mathwin.pojo.UserPass">
+        select * from userpass where account = #{account}
+    </select>
+
+    <select id="queryLens" resultType="com.mathwin.pojo.LenUserPass">
+        SELECT LENGTH(problemsone) AS len1, LENGTH(problemstwo) AS len2, LENGTH(problemsthree) AS len3
+        FROM userpass
+    </select>
+
+    <select id="queryLenByAc" resultType="com.mathwin.pojo.LenUserPass">
+        SELECT LENGTH(problemsone) AS len1, LENGTH(problemstwo) AS len2, LENGTH(problemsthree) AS len3
+        FROM userpass
+        WHERE account = #{account};
+    </select>
+
+</mapper>

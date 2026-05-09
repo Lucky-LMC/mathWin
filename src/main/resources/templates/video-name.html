@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <meta charset="UTF-8">
+    <title>学习视频-MathWin</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+    <link rel="stylesheet" th:href="@{/css/blog.css}">
+    <link rel="stylesheet" th:href="@{/css/video.css}">
+    <link th:href="@{/layui/css/layui.css}" rel="stylesheet">
+    <style>
+
+    </style>
+
+</head>
+<body>
+<!--导航-->
+<nav  class="ui inverted  attached segment top_mini top_shadow">
+    <!--LOGO<-->
+    <div class="ui container">
+        <div class="ui inverted secondary stackable menu" >
+            <h2 class="ui teal header item" style="font-family: 华文隶书">MatnWin</h2>
+            <!--头部菜单栏-->
+            <a href="#" th:href="@{/}" class="item"><i class="small home icon"></i>首页</a>
+            <a href="#" th:href="@{/video}" class="active item"><i class="small idea icon"></i>学习</a>
+            <a href="#" th:href="@{/bk}" class="item"><i class="small menu icon"></i>交流</a>
+            <a href="#" th:href="@{/problem}" class="item"><i class="small tags icon"></i>题库</a>
+            <a href="#" th:href="@{/gyw}" class="item"><i class="small info icon"></i>关于我</a>
+
+            <!--头部-右部的搜索框-->
+            <div class="right item">
+                <form th:action="@{/name}"  method="post">
+                    <div class="ui  icon inverted  action input">
+                        <input name="name" id="input" type="text"  placeholder="搜索......">
+                        <button type="submit" class="ui  icon button"><i class="search icon"></i></button>
+                    </div>
+                </form>
+            </div>
+
+            <!--账号切换-->
+            <div class="menu">
+                <div class="ui dropdown item">
+                    <div class="text">
+                        <img th:if="${session['account'] != null}" class="ui  avatar rounded image" th:src="${session.mathWinner.getHeadimg()}">
+                        <span th:if="${session['account'] != null}" th:text="${session.mathWinner.username}"></span>
+                    </div>
+                    <i th:if="${session['account'] == null}" class="dropdown icon">登陆/注册</i>
+                    <i class="dropdown icon"></i>
+                    <div class="menu">
+
+
+                        <a th:if="${session['account'] == null}" onclick="login()" class="item">登录/注册</a>
+                        <a th:if="${session['account'] != null}" onclick="lgout()" class="item">退出登录</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu">
+                <div class="ui dropdown item">
+                    <i class="upload icon"></i>
+                    <div class="text">
+                        投稿
+                    </div>
+                    <i class="dropdown icon"></i>
+                    <div class="menu">
+                        <a th:href="@{/goBlogAdd}" class="item">博客投稿</a>
+                        <a onclick="openPiblish()" class="item">视频投稿</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="mid_container mid_mini">
+    <!--  标签-->
+    <div class="ui container" style="width:1200px;background-color: #fff">
+        <div style="margin-left: 10px;margin-right: 10px">
+            <div class="ui grid">
+                <div class="sixteen wide column">
+                    <div style="margin-top: 15px">
+                        <button onclick="gs1()" type="button" class="ui basic button video_btn ">函数极限与连续</button>
+                        <button onclick="gs2()" type="button" class="ui basic button video_btn">一元函数微分学</button>
+                        <button onclick="gs3()" type="button" class="ui basic button video_btn">一元函数积分学</button>
+                        <button onclick="gs4()" type="button" class="ui basic button video_btn">向量代数与空间解析几何</button>
+                        <button onclick="gs5()" type="button" class="ui basic button video_btn">多元函数微分学</button>
+                        <button onclick="gs6()" type="button" class="ui basic button video_btn">多元函数积分学</button>
+
+                        <button onclick="xd1()" type="button" class="ui basic button video_btn">无穷级数</button>
+                        <button onclick="xd2()" type="button" class="ui basic button video_btn">矩阵</button>
+                        <button onclick="xd3()" type="button" class="ui basic button video_btn">向量</button>
+                        <button onclick="xd4()" type="button" class="ui basic button video_btn">线性方程组</button>
+                        <button onclick="xd5()" type="button" class="ui basic button video_btn">特征值与特征向量</button>
+                        <button onclick="xd6()" type="button" class="ui basic button video_btn">二次型</button>
+
+                        <button onclick="gll1()" type="button" class="ui basic button video_btn">随机事件和概率</button>
+                        <button onclick="gll2()" type="button" class="ui basic button video_btn">随机变量及其概率分布</button>
+                        <button onclick="gll3()" type="button" class="ui basic button video_btn">多维随机变量及其分布</button>
+                        <button onclick="gll4()" type="button" class="ui basic button video_btn">随机变量的数字特征</button>
+                        <button onclick="gll5()" type="button" class="ui basic button video_btn">大数定律和中心极限定理</button>
+                        <button onclick="gll6()" type="button" class="ui basic button video_btn">数理统计的基本概念</button>
+                        <button onclick="gll7()" type="button" class="ui basic button video_btn">参数估计</button>
+                        <button onclick="gll8()" type="button" class="ui basic button video_btn">假设检验</button>
+                        <button onclick="gll8()" type="button" class="ui basic button video_btn">假设检验</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--  轮播图-->
+        <div style="float: left;margin-left: 55px;margin-top: 20px;" class="layui-carousel" id="ID-carousel-demo-image">
+            <div carousel-item>
+                <div><img th:src="@{/img/lbt1.png}"></div>
+                <div><img th:src="@{/img/lbt2.png}"></div>
+                <div><img th:src="@{/img/lbt3.png}"></div>
+                <div><img th:src="@{/img/lbt4.png}"></div>
+            </div>
+        </div>
+
+        <!--  存放视频-->
+        <div class="flow-demo" id="ID-flow-demo"></div>
+    </div>
+</div>
+<!--底部-->
+<footer class="ui inverted vertical segment foot_mini">
+    <div class="ui center aligned container">
+        <div class="ui inverted divided stackable grid">
+
+            <div class="four wide column">
+                <div class="ui inverted link list">
+                    <div class="item">
+                        <img   th:src="@{/img/π.jpg}" class="ui rounded image" style="width: 150px">
+                    </div>
+                </div>
+            </div>
+
+            <div class="three wide column">
+                <h4 class="ui inverted header font_opacity">推荐博客</h4>
+                <div class="ui inverted link list">
+                    <br>
+                    <a  class="item">1.矩阵</a>
+                    <a  class="item">2.向量</a>
+                    <a  class="item">3.一元函数微分学</a>
+                    <a  class="item">4.多元函数微分学</a>
+                    <a  class="item">5.一元函数积分学</a>
+                    <a  class="item">6.多元函数积分学</a>
+                </div>
+            </div>
+            <div class="three wide column">
+                <h4 class="ui inverted header font_opacity">推荐视频</h4>
+                <div class="ui inverted link list">
+                    <br>
+                    <a  class="item">每日一题一</a>
+                    <a  class="item">每日一题二</a>
+                    <a  class="item">每日一题三</a>
+                    <a  class="item">每日一题四</a>
+                    <a  class="item">每日一题五</a>
+                    <a  class="item">每日一题六</a>
+                </div>
+            </div>
+
+            <div class="six wide column">
+                <h4 class="ui inverted header font_opacity">MathWin学习网站相关通知</h4>
+                <p class="font_text_spaced font_thin font_opacity">如若在本网站学习过程中发现任何Bug或者问题</p>
+                <p class="font_text_spaced font_thin font_opacity">请及时联系我们 邮箱如下</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i>1420366759@qq.com</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i> 461735200@qq.com</p>
+                <p class="font_text_spaced font_thin font_opacity"><i class="envelope open icon"></i>2937745319@qq.com</p>
+            </div>
+        </div>
+        <div class="ui inverted section divider"></div>
+        <h4 class="font_text_spaced font_thin font_opacity"><i class="registered outline icon"></i>Mathwin带你突破考研数学</h4>
+        <p class="font_text_spaced font_thin font_opacity">2024.01.05<i class="long arrow alternate right icon"></i>2024.12.23</p>
+    </div>
+</footer>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script th:src="@{/layui/layui.js}"></script>
+<script th:inline="javascript">
+
+    layui.use(['flow'], function(){
+        var flow = layui.flow;
+
+        flow.load({
+            elem: '#ID-flow-demo', // 流加载容器
+            isAuto: true, // 设置为自动加载
+            done: function(page, next){ // 执行加载的回调
+                $.ajax({
+                    url: '/video-name?page=' + page, // 后端获取数据的端点
+                    method: 'GET',
+                    success: function(response) {
+                        var lis = [];
+                        for(var i = 0; i < response.length; i++){
+
+                            var timestamp = response[i].datetime; // 假设是时间戳
+                            var date = new Date(timestamp);
+                            var formattedDate = date.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+
+                            lis.push('<div id="video1" style="margin-left: 55px;display: inline-block">' +
+                                '<div id="video" style="width: 240px; height: 300px;">' +
+                                '<a href="/demo/' + response[i].id + '">' +
+                                '<video width="300" height="200">' +
+                                '<source src="' + response[i].fileUrl+".mp4" + '" type="video/mp4">' +
+                                '您的浏览器不支持视频标签' +
+                                '</video>' +
+                                '</a>' +
+                                '<a class="a" href="/demo/' + response[i].id + '">' + response[i].name + '</a>'+
+                                '<i class="eye icon"></i><span>'+response[i].views +'</span>次'+
+                                '<p>'+formattedDate+'</p>'+
+                                '</div>' +
+                                '</div>');
+                        }
+                        next(lis.join(''), page < 8); // 假设总页数为 8
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error fetching data:', error);
+                    }
+                });
+            }
+        });
+
+    });
+
+    layui.use(function(){
+        var carousel = layui.carousel;
+        // 渲染 - 图片轮播
+        carousel.render({
+            elem: '#ID-carousel-demo-image',
+            width: '650px',
+            height: '500px',
+            interval: 2000
+        });
+    });
+
+    function opn() {
+        window.location.href = 'http://localhost:8080/demo/1';
+
+    }
+
+    /*登录和投稿切换下拉框*/
+    $('.ui.dropdown').dropdown({
+            on:'hover'
+        }
+    );
+
+    function login(){
+        window.location.href = 'http://localhost:8080/tologin';
+    }
+
+    function lgout(){
+        window.location.href = 'http://localhost:8080/lgout';
+    }
+
+
+    function openPiblish() {
+        // window.open
+        window.location.href = 'http://localhost:8080/publish';
+    }
+
+    function gs1() {
+        window.location.href = 'http://localhost:8080/label/函数极限与连续';
+    }function gs2() {
+        window.location.href = 'http://localhost:8080/label/一元函数微分学';
+    }function gs3() {
+        window.location.href = 'http://localhost:8080/label/一元函数积分学';
+    }function gs4() {
+        window.location.href = 'http://localhost:8080/label/向量代数与空间解析几何';
+    }function gs5() {
+        window.location.href = 'http://localhost:8080/label/多元函数微分学';
+    }function gs6() {
+        window.location.href = 'http://localhost:8080/label/多元函数积分学';
+    }function gs7() {
+        window.location.href = 'http://localhost:8080/label/无穷级数';
+    }function gs8() {
+        window.location.href = 'http://localhost:8080/label/微分方程与差分方程';
+    }function gs9() {
+        window.location.href = 'http://localhost:8080/label/经济应用';
+    }
+
+    function xd1() {
+        window.location.href = 'http://localhost:8080/label/行列式';
+    }function xd2() {
+        window.location.href = 'http://localhost:8080/label/矩阵';
+    }function xd3() {
+        window.location.href = 'http://localhost:8080/label/向量';
+    }function xd4() {
+        window.location.href = 'http://localhost:8080/label/线性方程组';
+    }function xd5() {
+        window.location.href = 'http://localhost:8080/label/特征值与特征向量';
+    }function xd6() {
+        window.location.href = 'http://localhost:8080/label/二次型';
+    }
+
+    function gll1() {
+        window.location.href = 'http://localhost:8080/label/随机事件和概率';
+    }function gll2() {
+        window.location.href = 'http://localhost:8080/label/随机变量及其概率分布';
+    }function gll3() {
+        window.location.href = 'http://localhost:8080/label/多维随机变量及其分布';
+    }function gll4() {
+        window.location.href = 'http://localhost:8080/label/随机变量的数字特征';
+    }function gll5() {
+        window.location.href = 'http://localhost:8080/label/大数定律和中心极限定理';
+    }function gll6() {
+        window.location.href = 'http://localhost:8080/label/数理统计的基本概念';
+    }function gll7() {
+        window.location.href = 'http://localhost:8080/label/参数估计';
+    }function gll8() {
+        window.location.href = 'http://localhost:8080/label/假设检验';
+    }
+</script>
+</body>
+</html>
